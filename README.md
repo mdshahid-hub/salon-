@@ -44,12 +44,12 @@ Then visit `http://localhost:8000`.
 9. **Gallery** — Balanced band with a 3-photo interactive lightbox gallery (keyboard arrows & Escape supported).
 10. **Guest Experiences** — Dark espresso editorial showcase with a featured review slot, two desktop previews, arrow/dot controls, and mobile swipe support using honest editable placeholders only.
 11. **Frequently Asked Questions** — Two-column editorial layout with an accessible, single-open 8-question accordion (`01`–`08`).
-12. **Appointment Enquiry Section** — Dark moody photographic backdrop with the champagne enquiry card, iOS-safe input sizing, accessible validation, and WhatsApp enquiry launch (`+91 88820 94597`).
+12. **Appointment Enquiry Section** — Dark moody photographic backdrop with the champagne enquiry card, iOS-safe input sizing, accessible validation, and WhatsApp enquiry launch (`+91 73384 08463`).
 13. **Footer** — 4-column deep espresso footer with quick links, contact info, opening hours, botanical corner detail, and copyright bar.
 
 ## Verified Business Details (from aurawellnessspa.net)
 
-- **Phone / WhatsApp**: `+91 88820 94597`
+- **Phone / WhatsApp**: `+91 73384 08463`
 - **Address**: Building 8, Delta Seacon, 3rd Floor, Unit 2-618/2, Road No. 11, Avenue 4, Banjara Hills, Hyderabad, Telangana 500034
 - **Opening Hours**: Open every day (Monday – Sunday), `10:00 AM – 9:00 PM`
 - **Google Maps Listing**: https://www.google.com/maps?cid=3921279990624659423
@@ -61,4 +61,4 @@ Then visit `http://localhost:8000`.
 - **Photography**: Visual assets in `assets/images/` are art-directed generated spa imagery matching the reference aesthetic, plus two licensed stock photos (`service-thai.jpg` from Wikimedia Commons and `service-deep-tissue.jpg` from Unsplash). They are representative editorial visuals, not documentary photos of the physical premises. Replace with genuine photography of the Banjara Hills spa when available.
 - **Testimonials**: Replace the sample reflection copy in `#reviews` once you select specific verified customer quotes and names to feature.
 - **Social Media Links**: Footer social icon URLs are left unlinked until verified official profile URLs are supplied (no social URLs were listed on `aurawellnessspa.net`).
-- **Enquiry Form**: Since there is no backend, submitting the form opens WhatsApp (`wa.me/918882094597`) with the pre-filled enquiry message and displays a clear note that the appointment is not yet confirmed.
+- **Enquiry Form**: Since there is no backend, submitting the form opens WhatsApp (`wa.me/917338408463`) with the pre-filled enquiry message and displays a clear note that the appointment is not yet confirmed.
