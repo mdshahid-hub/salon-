@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://aurawellnessspa.net/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+    <image:image>
+      <image:loc>https://aurawellnessspa.net/assets/images/hero-desktop.jpg</image:loc>
+      <image:title>Aura Wellness Spa — Banjara Hills, Hyderabad</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aurawellnessspa.net/assets/images/service-balinese.jpg</image:loc>
+      <image:title>Balinese Massage at Aura Wellness Spa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aurawellnessspa.net/assets/images/service-thai.jpg</image:loc>
+      <image:title>Thai Massage at Aura Wellness Spa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aurawellnessspa.net/assets/images/service-deep-tissue.jpg</image:loc>
+      <image:title>Deep Tissue Massage at Aura Wellness Spa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aurawellnessspa.net/assets/images/service-swedish.jpg</image:loc>
+      <image:title>Swedish Massage at Aura Wellness Spa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aurawellnessspa.net/assets/images/service-aromatherapy.jpg</image:loc>
+      <image:title>Aromatherapy Massage at Aura Wellness Spa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aurawellnessspa.net/assets/images/service-four-hands.jpg</image:loc>
+      <image:title>4 Hands Massage at Aura Wellness Spa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aurawellnessspa.net/assets/images/service-jacuzzi.jpg</image:loc>
+      <image:title>Jacuzzi Massage at Aura Wellness Spa</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aurawellnessspa.net/assets/images/gallery-massage-balinese.jpg</image:loc>
+      <image:title>Balinese Neck and Shoulder Therapy Suite</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aurawellnessspa.net/assets/images/gallery-massage-thai.jpg</image:loc>
+      <image:title>Seated Thai Assisted Stretching Suite</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aurawellnessspa.net/assets/images/gallery-massage-swedish.jpg</image:loc>
+      <image:title>Swedish Back Massage in Sunlit Private Suite</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aurawellnessspa.net/assets/images/gallery-massage-aroma.jpg</image:loc>
+      <image:title>Aromatherapy Essential Oil Preparation</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aurawellnessspa.net/assets/images/gallery-massage-session.jpg</image:loc>
+      <image:title>Private Enclosed Treatment Suite</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://aurawellnessspa.net/assets/images/gallery-massage-jacuzzi.jpg</image:loc>
+      <image:title>Jacuzzi Soak and Massage Combo Suite</image:title>
+    </image:image>
+  </url>
+</urlset>

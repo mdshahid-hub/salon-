@@ -1,0 +1,17 @@
+{
+  "name": "Aura Wellness Spa",
+  "short_name": "Aura Spa",
+  "description": "Private massage and wellness sanctuary in Banjara Hills, Hyderabad.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F8EDDF",
+  "theme_color": "#38200F",
+  "icons": [
+    {
+      "src": "assets/icons/aura-lotus.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
