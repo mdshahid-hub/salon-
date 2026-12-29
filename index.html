@@ -58,7 +58,8 @@
 
   <!-- Preload Responsive Hero Image (LCP Optimization) -->
   <link rel="preload" as="image" href="assets/images/hero-mobile.jpg" media="(max-width: 639px)" fetchpriority="high" />
-  <link rel="preload" as="image" href="assets/images/hero-desktop.jpg" media="(min-width: 640px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/images/hero-desktop.jpg" media="(min-width: 640px)"
+    fetchpriority="high" />
 
   <!-- Structured Data (JSON-LD: LocalBusiness/DaySpa, WebSite, WebPage, Breadcrumbs, FAQPage) -->
   <script type="application/ld+json">
@@ -224,7 +225,7 @@
           { "@type": "ListItem", "position": 3, "name": "Our Spa", "item": "https://aurawellnessspa.net/#experience" },
           { "@type": "ListItem", "position": 4, "name": "Gallery", "item": "https://aurawellnessspa.net/#gallery" },
           { "@type": "ListItem", "position": 5, "name": "FAQ", "item": "https://aurawellnessspa.net/#faq" },
-          { "@type": "ListItem", "position": 6, "name": "Visit Us", "item": "https://aurawellnessspa.net/#visit" }
+          { "@type": "ListItem", "position": 6, "name": "Contact", "item": "https://aurawellnessspa.net/#contact" }
         ]
       },
       {
@@ -304,8 +305,7 @@
   <!-- Google Fonts: Manrope (clean upright modern sans-serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap"
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap"
     rel="stylesheet" />
 
   <!-- Tailwind CSS (CDN) -->
@@ -512,6 +512,50 @@
       .hero-overlay {
         background:
           linear-gradient(180deg, rgba(20, 11, 5, 0.42) 0%, rgba(20, 11, 5, 0.0) 18%, rgba(20, 11, 5, 0.0) 46%, rgba(22, 11, 5, 0.56) 70%, rgba(18, 9, 4, 0.88) 100%);
+      }
+
+      /* Continuous horizontal sliding marquee for Guest Experiences on phone */
+      @keyframes reviewsMarquee {
+        0% {
+          transform: translateX(0);
+        }
+
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .reviews-marquee {
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+        mask-image: linear-gradient(90deg, transparent 0%, #000 5%, #000 95%, transparent 100%);
+      }
+
+      .reviews-marquee-track {
+        display: flex;
+        flex-wrap: nowrap;
+        width: max-content;
+        animation: reviewsMarquee 22s linear infinite;
+        will-change: transform;
+      }
+
+      .reviews-marquee:hover .reviews-marquee-track,
+      .reviews-marquee:active .reviews-marquee-track,
+      .reviews-marquee:focus-within .reviews-marquee-track {
+        animation-play-state: paused;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reviews-marquee {
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          -webkit-mask-image: none;
+          mask-image: none;
+        }
+
+        .reviews-marquee-track {
+          animation: none;
+        }
       }
     }
 
@@ -814,9 +858,6 @@
       <a href="#experience"
         class="mobile-nav-link py-3 font-editorial text-2xl text-ivory hover:text-champagne border-b border-champagne/10">The
         Experience</a>
-      <a href="#journey"
-        class="mobile-nav-link py-3 font-editorial text-2xl text-ivory hover:text-champagne border-b border-champagne/10">Your
-        Visit</a>
       <a href="#gallery"
         class="mobile-nav-link py-3 font-editorial text-2xl text-ivory hover:text-champagne border-b border-champagne/10">Gallery</a>
       <a href="#reviews"
@@ -850,8 +891,8 @@
         <source media="(max-width: 639px)" srcset="assets/images/hero-mobile.jpg" width="740" height="893" />
         <img src="assets/images/hero-desktop.jpg"
           alt="Male guest resting on massage table while therapist prepares warm oils in a warm spa room"
-          class="w-full h-full object-cover object-[50%_20%] sm:object-[68%_center]"
-          loading="eager" fetchpriority="high"  width="1600" height="893" />
+          class="w-full h-full object-cover object-[50%_20%] sm:object-[68%_center]" loading="eager"
+          fetchpriority="high" width="1600" height="893" />
       </picture>
       <!-- Directional warm espresso gradient overlay -->
       <div class="hero-overlay absolute inset-0" aria-hidden="true"></div>
@@ -876,61 +917,63 @@
       <!-- Hero Content -->
       <div
         class="relative z-10 w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 pt-28 pb-7 sm:pt-28 sm:pb-16 md:pt-32 md:pb-20">
-        <div class="max-w-[600px] sm:max-w-[650px] hero-fade">
+        <div class="max-w-[600px] sm:max-w-[680px] hero-fade">
           <!-- Eyebrow -->
-          <div class="flex items-center gap-3 sm:gap-4 mb-2 sm:mb-4">
+          <div class="flex items-center gap-3 sm:gap-4 mb-2.5 sm:mb-4">
             <span
-              class="text-[10.5px] sm:text-[12px] font-semibold uppercase tracking-[0.2em] sm:tracking-[0.22em] text-champagne sm:text-ivory/90 whitespace-nowrap">Aura
-              Wellness Spa</span>
-            <span class="h-px w-8 sm:w-24 bg-champagne/60" aria-hidden="true"></span>
+              class="text-[10px] sm:text-[11.5px] font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-champagne sm:text-ivory/90 leading-snug">Aura
+              Wellness Spa · Banjara Hills, Hyderabad</span>
+            <span class="hidden xs:block h-px w-8 sm:w-20 bg-champagne/60 shrink-0" aria-hidden="true"></span>
           </div>
 
           <!-- Heading -->
-          <h1 class="font-editorial text-ivory font-semibold sm:font-medium leading-[1.1] sm:leading-[1.06] tracking-[-0.025em] sm:tracking-[-0.02em] mb-2.5 sm:mb-5 break-words">
-            <span class="block text-[2.25rem] xs:text-[2.65rem] sm:text-[3.75rem] lg:text-[4.45rem]">Slow down.</span>
-            <span
-              class="block font-medium sm:font-normal text-[1.35rem] xs:text-[1.6rem] sm:text-[2.95rem] lg:text-[3.5rem] text-cream sm:text-ivory/95 mt-1 sm:mt-1.5 leading-[1.18] sm:leading-[1.08]">Breathe.
-              Restore your aura.</span>
+          <h1
+            class="font-editorial text-ivory font-semibold sm:font-medium text-[2.1rem] xs:text-[2.55rem] sm:text-[3.55rem] lg:text-[4.2rem] leading-[1.08] tracking-[-0.025em] sm:tracking-[-0.02em] mb-2.5 sm:mb-3.5 break-words">
+            Relax, Recharge &amp; Feel Better.
           </h1>
 
-          <!-- Subtitle (compact on phone) -->
-          <p class="text-[13px] sm:text-[15.5px] leading-[1.55] sm:leading-[1.58] text-cream/85 sm:text-cream/90 max-w-[330px] sm:max-w-[420px] mb-5 sm:mb-7 font-normal sm:font-light">
-            Private massage rooms, skilled therapists and warm care in Banjara Hills.
+          <!-- Description -->
+          <p
+            class="text-[13.5px] sm:text-[16px] leading-[1.58] text-cream/90 max-w-[360px] sm:max-w-[520px] mb-5 sm:mb-7 font-normal sm:font-light">
+            Your Massage &amp; Wellness Spa in Banjara Hills.
           </p>
 
           <!-- CTAs: single clean side-by-side row on phones 360px+, stacked only below 360px -->
-          <div class="flex flex-col min-[360px]:grid min-[360px]:grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-4 mb-4 sm:mb-6 sm:max-w-none">
+          <div
+            class="flex flex-col min-[360px]:grid min-[360px]:grid-cols-2 sm:flex sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-4 mb-4 sm:mb-6 sm:max-w-none">
             <a href="#appointment"
               class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-7 py-3 sm:py-3.5 min-h-[46px] sm:min-h-[48px] rounded-full bg-champagne text-espresso text-[13px] sm:text-[14px] font-semibold hover:bg-champagne-light transition-all duration-300 shadow-[0_8px_24px_rgba(0,0,0,0.24)] whitespace-nowrap">
-              <span class="sm:hidden">Book Now</span>
-              <span class="hidden sm:inline">Book Appointment</span>
+              <span class="sm:hidden">Book Massage</span>
+              <span class="hidden sm:inline">Book Your Massage</span>
               <span aria-hidden="true">→</span>
             </a>
             <a href="#services"
-              class="inline-flex items-center justify-center px-3.5 sm:px-7 py-3 sm:py-3.5 min-h-[46px] sm:min-h-[48px] rounded-full border border-champagne/65 bg-[#2C180B]/55 text-ivory text-[13px] sm:text-[14px] font-medium hover:bg-champagne/15 hover:border-champagne transition-all duration-300 whitespace-nowrap">
-              <span class="sm:hidden">Our Massages</span>
-              <span class="hidden sm:inline">Explore Massages</span>
+              class="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-7 py-3 sm:py-3.5 min-h-[46px] sm:min-h-[48px] rounded-full border border-champagne/65 bg-[#2C180B]/55 text-ivory text-[13px] sm:text-[14px] font-medium hover:bg-champagne/15 hover:border-champagne transition-all duration-300 whitespace-nowrap">
+              <span class="sm:hidden">Treatments</span>
+              <span class="hidden sm:inline">Explore Our Treatments</span>
+              <span aria-hidden="true">→</span>
             </a>
           </div>
 
-          <!-- Location & Verified Rating (left-aligned on phone to avoid floating WhatsApp button) -->
-          <div class="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[11.5px] sm:text-[13.5px] text-ivory/90 pt-3 sm:pt-0 border-t border-champagne/20 sm:border-t-0 pr-16 sm:pr-0">
-            <a href="https://www.google.com/maps?cid=3921279990624659423" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 hover:text-champagne transition-colors whitespace-nowrap">
-              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-champagne shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <!-- Location & Verified Rating (static non-clickable, left-aligned on phone to avoid floating WhatsApp button) -->
+          <div
+            class="flex flex-wrap items-center gap-x-2.5 gap-y-2 text-[11.5px] sm:text-[13.5px] text-ivory/90 pt-3 sm:pt-0 border-t border-champagne/20 sm:border-t-0 pr-16 sm:pr-0">
+            <span class="inline-flex items-center gap-1.5 whitespace-nowrap">
+              <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-champagne shrink-0" viewBox="0 0 24 24" fill="currentColor"
+                aria-hidden="true">
                 <path
                   d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
               </svg>
               <span>Banjara Hills, Hyderabad</span>
-            </a>
+            </span>
             <span class="text-champagne/45" aria-hidden="true">·</span>
-            <span class="hidden sm:inline text-cream/85">Open daily 10 AM – 9 PM</span>
+            <span class="hidden sm:inline text-cream/85">Open Daily 10 AM – 9 PM</span>
             <span class="hidden sm:inline text-champagne/45" aria-hidden="true">·</span>
-            <a href="https://www.google.com/maps?cid=3921279990624659423" target="_blank" rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#2B180B]/75 border border-champagne/40 text-[11px] sm:text-[12px] font-medium text-ivory hover:bg-champagne hover:text-espresso transition-colors whitespace-nowrap">
+            <span
+              class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#2B180B]/75 border border-champagne/40 text-[11px] sm:text-[12px] font-medium text-ivory whitespace-nowrap">
               <span class="text-champagne" aria-hidden="true">★</span>
-              <span>4.7 Google</span>
-            </a>
+              <span>4.7 Google Rating</span>
+            </span>
           </div>
         </div>
       </div>
@@ -956,8 +999,8 @@
             </svg>
             <p
               class="font-editorial text-[1rem] xs:text-[1.1rem] sm:text-[1.28rem] font-semibold leading-[1.18] text-espresso">
-              Private Treatment Rooms</p>
-            <p class="text-[11px] sm:text-[12.5px] text-chocolate/80 mt-1">Comfort &amp; Privacy</p>
+              Private Rooms</p>
+            <p class="text-[11px] sm:text-[12.5px] text-chocolate/80 mt-1">Quiet, enclosed spaces</p>
           </div>
 
           <!-- Feature 2 -->
@@ -970,8 +1013,8 @@
             </svg>
             <p
               class="font-editorial text-[1rem] xs:text-[1.1rem] sm:text-[1.28rem] font-semibold leading-[1.18] text-espresso">
-              Professional Therapists</p>
-            <p class="text-[11px] sm:text-[12.5px] text-chocolate/80 mt-1">Thoughtful Care</p>
+              Skilled Therapists</p>
+            <p class="text-[11px] sm:text-[12.5px] text-chocolate/80 mt-1">Matched to your comfort</p>
           </div>
 
           <!-- Feature 3 -->
@@ -986,8 +1029,8 @@
             </svg>
             <p
               class="font-editorial text-[1rem] xs:text-[1.1rem] sm:text-[1.28rem] font-semibold leading-[1.18] text-espresso">
-              Relaxing Atmosphere</p>
-            <p class="text-[11px] sm:text-[12.5px] text-chocolate/80 mt-1">Your Peace, Our Priority</p>
+              Clean &amp; Calm</p>
+            <p class="text-[11px] sm:text-[12.5px] text-chocolate/80 mt-1">Fresh linens every visit</p>
           </div>
 
           <!-- Feature 4 -->
@@ -1001,8 +1044,8 @@
             </svg>
             <p
               class="font-editorial text-[1rem] xs:text-[1.1rem] sm:text-[1.28rem] font-semibold leading-[1.18] text-espresso">
-              Personalised Experiences</p>
-            <p class="text-[11px] sm:text-[12.5px] text-chocolate/80 mt-1">Just For You</p>
+              Your Pace, Your Pressure</p>
+            <p class="text-[11px] sm:text-[12.5px] text-chocolate/80 mt-1">Adjusted before we start</p>
           </div>
 
         </div>
@@ -1027,20 +1070,16 @@
             </div>
             <h2
               class="font-editorial text-[2.05rem] sm:text-[2.65rem] lg:text-[2.95rem] font-medium leading-[1.08] tracking-[-0.015em] text-espresso">
-              Discover Our Massages
+              Find the Right Massage for You
             </h2>
           </div>
-
-          <p class="hidden sm:block text-[14.5px] leading-[1.65] text-chocolate/85 max-w-[360px] lg:text-right">
-            Seven therapies tailored to your preferred pressure and pace.
-          </p>
         </div>
 
         <!-- Full-Width Photographic Grid: 4 Cards Row 1 + 3 Wider Cards Row 2 -->
         <div class="reveal space-y-3.5 sm:space-y-4 lg:space-y-5">
 
-            <!-- Row 1: 4 Equal Cards on Desktop -->
-            <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3.5 lg:gap-4">
+          <!-- Row 1: 4 Equal Cards on Desktop -->
+          <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-4 gap-3.5 lg:gap-4">
 
               <!-- 1. Balinese Massage -->
               <article data-service-id="balinese" tabindex="0" role="button"
@@ -1054,7 +1093,7 @@
                   <div>
                     <h3 class="font-editorial text-[1.42rem] leading-[1.08] font-medium text-ivory">
                       Balinese<br />Massage</h3>
-                    <p class="text-[11px] text-cream/85 mt-1 tracking-wide">Relax &amp; Rebalance</p>
+                    <p class="text-[11px] text-cream/85 mt-1 tracking-wide">Warm Oil &amp; Steady Relief</p>
                   </div>
                   <span
                     class="w-8 h-8 rounded-full border border-ivory/60 flex items-center justify-center text-ivory text-xs shrink-0 transition-all duration-300 group-hover:bg-champagne group-hover:border-champagne group-hover:text-espresso"
@@ -1073,7 +1112,7 @@
                   <div>
                     <h3 class="font-editorial text-[1.42rem] leading-[1.08] font-medium text-ivory">Thai<br />Massage
                     </h3>
-                    <p class="text-[11px] text-cream/85 mt-1 tracking-wide">Stretch &amp; Restore</p>
+                    <p class="text-[11px] text-cream/85 mt-1 tracking-wide">Assisted Full-Body Stretch</p>
                   </div>
                   <span
                     class="w-8 h-8 rounded-full border border-ivory/60 flex items-center justify-center text-ivory text-xs shrink-0 transition-all duration-300 group-hover:bg-champagne group-hover:border-champagne group-hover:text-espresso"
@@ -1093,7 +1132,7 @@
                   <div>
                     <h3 class="font-editorial text-[1.42rem] leading-[1.08] font-medium text-ivory">Deep
                       Tissue<br />Massage</h3>
-                    <p class="text-[11px] text-cream/85 mt-1 tracking-wide">Release Tension</p>
+                    <p class="text-[11px] text-cream/85 mt-1 tracking-wide">Firm, Focused Muscle Relief</p>
                   </div>
                   <span
                     class="w-8 h-8 rounded-full border border-ivory/60 flex items-center justify-center text-ivory text-xs shrink-0 transition-all duration-300 group-hover:bg-champagne group-hover:border-champagne group-hover:text-espresso"
@@ -1114,17 +1153,17 @@
                   <div>
                     <h3 class="font-editorial text-[1.42rem] leading-[1.08] font-medium text-ivory">Swedish<br />Massage
                     </h3>
-                    <p class="text-[11px] text-cream/85 mt-1 tracking-wide">Classic Relaxation</p>
+                    <p class="text-[11px] text-cream/85 mt-1 tracking-wide">Gentle, Unhurried Calm</p>
                   </div>
                   <span
                     class="w-8 h-8 rounded-full border border-ivory/60 flex items-center justify-center text-ivory text-xs shrink-0 transition-all duration-300 group-hover:bg-champagne group-hover:border-champagne group-hover:text-espresso"
                     aria-hidden="true">→</span>
                 </div>
               </article>
-            </div>
+          </div>
 
-            <!-- Row 2: 3 Wider Cards on Desktop -->
-            <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-3.5 lg:gap-4">
+          <!-- Row 2: 3 Wider Cards on Desktop -->
+          <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-3.5 lg:gap-4">
 
               <!-- 5. Aromatherapy Massage -->
               <article data-service-id="aromatherapy" tabindex="0" role="button"
@@ -1139,7 +1178,7 @@
                   <div>
                     <h3 class="font-editorial text-[1.5rem] leading-[1.08] font-medium text-ivory">
                       Aromatherapy<br />Massage</h3>
-                    <p class="text-[11.5px] text-cream/85 mt-1 tracking-wide">Relax Through Aroma</p>
+                    <p class="text-[11.5px] text-cream/85 mt-1 tracking-wide">Warm Scented Oil Ritual</p>
                   </div>
                   <span
                     class="w-8 h-8 rounded-full border border-ivory/60 flex items-center justify-center text-ivory text-xs shrink-0 transition-all duration-300 group-hover:bg-champagne group-hover:border-champagne group-hover:text-espresso"
@@ -1160,7 +1199,7 @@
                   <div>
                     <h3 class="font-editorial text-[1.5rem] leading-[1.08] font-medium text-ivory">4 Hands<br />Massage
                     </h3>
-                    <p class="text-[11.5px] text-cream/85 mt-1 tracking-wide">A Signature Experience</p>
+                    <p class="text-[11.5px] text-cream/85 mt-1 tracking-wide">Two Therapists, One Flow</p>
                   </div>
                   <span
                     class="w-8 h-8 rounded-full border border-ivory/60 flex items-center justify-center text-ivory text-xs shrink-0 transition-all duration-300 group-hover:bg-champagne group-hover:border-champagne group-hover:text-espresso"
@@ -1181,7 +1220,7 @@
                   <div>
                     <h3 class="font-editorial text-[1.5rem] leading-[1.08] font-medium text-ivory">Jacuzzi<br />Massage
                     </h3>
-                    <p class="text-[11.5px] text-cream/85 mt-1 tracking-wide">Soak &amp; Unwind</p>
+                    <p class="text-[11.5px] text-cream/85 mt-1 tracking-wide">Warm Soak &amp; Massage</p>
                   </div>
                   <span
                     class="w-8 h-8 rounded-full border border-ivory/60 flex items-center justify-center text-ivory text-xs shrink-0 transition-all duration-300 group-hover:bg-champagne group-hover:border-champagne group-hover:text-espresso"
@@ -1189,8 +1228,8 @@
                 </div>
               </article>
 
-            </div>
           </div>
+        </div>
 
       </div>
     </section>
@@ -1201,11 +1240,12 @@
     <section id="about" class="bg-cream-mid overflow-hidden scroll-mt-20">
       <div class="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-[40%_32%_28%] items-stretch">
 
-        <!-- Left: Luxury Spa Interior Photograph -->
-        <div class="relative min-h-[280px] sm:min-h-[360px] lg:min-h-[450px] overflow-hidden reveal">
-          <img src="assets/images/about-interior.jpg"
+        <!-- Left: Luxury Spa Interior Photograph (hidden on phone size) -->
+        <div class="hidden sm:block relative sm:min-h-[360px] lg:min-h-[450px] overflow-hidden reveal">
+          <img src="assets/images/png-images/1.png"
             alt="Serene warm-toned luxury spa lounge interior with cream sofas and indoor greenery"
-            class="w-full h-full object-cover object-center" loading="lazy"  width="1152" height="864"  decoding="async" />
+            class="w-full h-full object-cover object-center" loading="lazy" width="1152" height="864"
+            decoding="async" />
           <p class="sr-only">Representative warm luxury spa interior visual.</p>
         </div>
 
@@ -1218,17 +1258,17 @@
 
           <h2
             class="font-editorial text-[2.25rem] sm:text-[2.6rem] xl:text-[2.75rem] font-medium leading-[1.08] text-espresso mb-4">
-            A Space to Unwind and Reconnect
+            Made for Quiet, Comfortable Visits
           </h2>
 
           <p class="hidden sm:block text-[14px] sm:text-[14.5px] leading-[1.68] text-chocolate/85 mb-6">
-            A clean, quiet space in Banjara Hills built for unhurried rest and attentive care.
+            At Aura Wellness Spa in Banjara Hills, we keep things simple: clean private rooms, attentive therapists and time to unwind without feeling rushed.
           </p>
 
           <div class="hidden sm:block mb-8">
             <button type="button" id="open-story-modal"
               class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-chocolate text-ivory text-[13.5px] font-medium hover:bg-espresso transition-all duration-300 shadow-sm">
-              <span>Discover Our Story</span>
+              <span>Discover Aura</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
@@ -1245,8 +1285,8 @@
                 <path d="M6 19.5h12" />
               </svg>
               <span
-                class="text-[12px] xs:text-[11px] sm:text-[11.5px] leading-[1.35] font-medium text-espresso">Thoughtfully<br
-                  class="hidden xs:inline" /> Delivered Treatments</span>
+                class="text-[12px] xs:text-[11px] sm:text-[11.5px] leading-[1.35] font-medium text-espresso">Clean,<br
+                  class="hidden xs:inline" /> Fresh Rooms</span>
             </div>
 
             <div
@@ -1258,8 +1298,8 @@
                 <path d="M12 16.5C16.5 15 19.5 12 20.5 8.5C16.5 9.2 13.8 12 12 16.5Z" />
                 <path d="M7.5 19c2.8 1.2 6.2 1.2 9 0" />
               </svg>
-              <span class="text-[12px] xs:text-[11px] sm:text-[11.5px] leading-[1.35] font-medium text-espresso">A Calm
-                Spa<br class="hidden xs:inline" /> Environment</span>
+              <span class="text-[12px] xs:text-[11px] sm:text-[11.5px] leading-[1.35] font-medium text-espresso">Unhurried<br
+                  class="hidden xs:inline" /> Privacy</span>
             </div>
 
             <div class="flex xs:flex-col items-center xs:text-center gap-3 xs:gap-0 xs:pl-2 sm:pl-3">
@@ -1269,8 +1309,8 @@
                   d="M12 21s-6.5-4.2-8.5-8.2C2 9.6 3.7 6 7 6c2 0 3.7 1.1 5 2.8C13.3 7.1 15 6 17 6c3.3 0 5 3.6 3.5 6.8C18.5 16.8 12 21 12 21z" />
               </svg>
               <span
-                class="text-[12px] xs:text-[11px] sm:text-[11.5px] leading-[1.35] font-medium text-espresso">Personalised<br
-                  class="hidden xs:inline" /> Customer Care</span>
+                class="text-[12px] xs:text-[11px] sm:text-[11.5px] leading-[1.35] font-medium text-espresso">Attentive<br
+                  class="hidden xs:inline" /> Service</span>
             </div>
           </div>
         </div>
@@ -1279,9 +1319,10 @@
         <div class="relative px-5 pb-10 sm:px-10 lg:px-0 lg:py-7 lg:pr-0 overflow-hidden reveal">
           <div
             class="w-full h-[300px] sm:h-[360px] lg:h-full rounded-[10px] lg:rounded-r-none lg:rounded-l-[10px] overflow-hidden shadow-[0_10px_28px_rgba(56,32,15,0.12)]">
-            <img src="assets/images/about-woman.jpg"
+            <img src="assets/images/png-images/3.png"
               alt="Therapist providing calm Balinese massage care to male guest in warm spa suite"
-              class="w-full h-full object-cover object-[62%_25%]" loading="lazy"  width="1376" height="768"  decoding="async" />
+              class="w-full h-full object-cover object-[62%_25%]" loading="lazy" width="1376" height="768"
+              decoding="async" />
           </div>
         </div>
 
@@ -1307,14 +1348,15 @@
 
             <h2
               class="font-editorial font-medium text-[2.25rem] sm:text-[2.75rem] lg:text-[3.15rem] leading-[1.08] tracking-[-0.01em] text-espresso mb-5">
-              Every Detail, Designed Around Your Comfort.
+              What to Expect When You Visit.
             </h2>
 
             <div
               class="rounded-[10px] overflow-hidden shadow-[0_14px_34px_rgba(56,32,15,0.12)] aspect-square sm:aspect-[5/4] lg:aspect-[5/4]">
-              <img src="assets/images/gallery-room.jpg"
+              <img src="assets/images/png-images/2.png"
                 alt="Calm private spa treatment room arranged with soft warm lighting and linen bedding"
-                class="w-full h-full object-cover object-center" loading="lazy"  width="1024" height="1024"  decoding="async" />
+                class="w-full h-full object-cover object-center" loading="lazy" width="1024" height="1024"
+                decoding="async" />
             </div>
           </div>
 
@@ -1332,7 +1374,7 @@
                     Straight-Forward Arrival
                   </h3>
                   <p class="text-[14px] sm:text-[15px] leading-[1.68] text-chocolate/85 max-w-[460px]">
-                    Check in at our 3rd floor reception on Road No. 11 and head straight to your prepared room.
+                    Walk up to our 3rd floor reception on Road No. 11. A quick check-in gets you settled into your room without unnecessary waiting.
                   </p>
                 </div>
               </div>
@@ -1347,7 +1389,7 @@
                     Private Rooms
                   </h3>
                   <p class="text-[14px] sm:text-[15px] leading-[1.68] text-chocolate/85 max-w-[460px]">
-                    Clean linens, dim warm lighting and enclosed rooms built for privacy during every session.
+                    Every session takes place in an enclosed room with fresh linens, soft lighting and the privacy to relax properly.
                   </p>
                 </div>
               </div>
@@ -1362,7 +1404,7 @@
                     Pressure to Your Preference
                   </h3>
                   <p class="text-[14px] sm:text-[15px] leading-[1.68] text-chocolate/85 max-w-[460px]">
-                    Tell your therapist whether you prefer light, medium or firm pressure before the massage begins.
+                    Let your therapist know if you prefer light, medium or firm pressure before you begin — and speak up anytime to adjust.
                   </p>
                 </div>
               </div>
@@ -1377,7 +1419,7 @@
                     No Rush at the End
                   </h3>
                   <p class="text-[14px] sm:text-[15px] leading-[1.68] text-chocolate/85 max-w-[460px]">
-                    Take a few extra minutes to freshen up after your session before stepping back into the city.
+                    When your session finishes, take a few quiet minutes to freshen up before heading back out into Hyderabad.
                   </p>
                 </div>
               </div>
@@ -1390,119 +1432,6 @@
     </section>
 
     <!-- =========================================================
-         NEW SECTION 2: THE JOURNEY (Horizontal Desktop / Vertical Mobile)
-         Strictly upright typography (no italics)
-    ========================================================== -->
-    <section id="journey" class="editorial-upright bg-cream-light overflow-hidden scroll-mt-20">
-      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24">
-
-        <!-- Section Header -->
-        <div class="max-w-[660px] mb-12 lg:mb-16 reveal">
-          <div class="flex items-center gap-3 mb-3.5">
-            <span class="text-[11px] font-medium uppercase tracking-[0.22em] text-chocolate/85">Your Visit, Made
-              Simple</span>
-            <span class="h-px w-10 bg-gold/70" aria-hidden="true"></span>
-          </div>
-
-          <h2
-            class="font-editorial font-medium text-[2.25rem] sm:text-[2.75rem] lg:text-[3.1rem] leading-[1.08] tracking-[-0.01em] text-espresso mb-4">
-            From Arrival to Relaxation.
-          </h2>
-        </div>
-
-        <!-- Timeline: Horizontal 4-Step (Desktop) / Vertical Step-by-Step (Mobile & Tablet) -->
-        <div class="relative reveal">
-          <!-- Desktop thin horizontal connecting line -->
-          <div class="hidden lg:block absolute top-[26px] left-0 right-0 h-px bg-chocolate/20" aria-hidden="true"></div>
-          <!-- Mobile/Tablet thin vertical connecting line -->
-          <div class="lg:hidden absolute top-5 bottom-5 left-[19px] w-px bg-chocolate/20" aria-hidden="true"></div>
-
-          <ol class="grid grid-cols-1 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-8 xl:gap-10">
-
-            <!-- Step 01 -->
-            <li class="relative pl-12 lg:pl-0">
-              <div class="flex items-center lg:mb-7">
-                <span
-                  class="lg:hidden absolute left-[13px] top-1.5 w-[13px] h-[13px] rounded-full bg-cream-light border-2 border-gold"
-                  aria-hidden="true"></span>
-                <span
-                  class="hidden lg:flex items-center justify-center w-[52px] h-[52px] rounded-full bg-cream-light border border-chocolate/25 font-editorial font-semibold text-[1.4rem] text-espresso relative z-10">01</span>
-              </div>
-              <p class="lg:hidden text-[11px] font-medium uppercase tracking-[0.2em] text-gold mb-1">Step 01</p>
-              <h3
-                class="font-editorial font-semibold text-[1.48rem] sm:text-[1.6rem] leading-[1.18] text-espresso mb-2.5">
-                Begin with an Enquiry
-              </h3>
-              <p class="text-[14px] leading-[1.68] text-chocolate/85 max-w-[300px]">
-                Get in touch with our team to ask about treatments and appointment availability.
-              </p>
-            </li>
-
-            <!-- Step 02 -->
-            <li class="relative pl-12 lg:pl-0">
-              <div class="flex items-center lg:mb-7">
-                <span
-                  class="lg:hidden absolute left-[13px] top-1.5 w-[13px] h-[13px] rounded-full bg-cream-light border-2 border-gold"
-                  aria-hidden="true"></span>
-                <span
-                  class="hidden lg:flex items-center justify-center w-[52px] h-[52px] rounded-full bg-cream-light border border-chocolate/25 font-editorial font-semibold text-[1.4rem] text-espresso relative z-10">02</span>
-              </div>
-              <p class="lg:hidden text-[11px] font-medium uppercase tracking-[0.2em] text-gold mb-1">Step 02</p>
-              <h3
-                class="font-editorial font-semibold text-[1.48rem] sm:text-[1.6rem] leading-[1.18] text-espresso mb-2.5">
-                Find Your Experience
-              </h3>
-              <p class="text-[14px] leading-[1.68] text-chocolate/85 max-w-[300px]">
-                Explore our massage options and choose the experience that feels right for you.
-              </p>
-            </li>
-
-            <!-- Step 03 -->
-            <li class="relative pl-12 lg:pl-0">
-              <div class="flex items-center lg:mb-7">
-                <span
-                  class="lg:hidden absolute left-[13px] top-1.5 w-[13px] h-[13px] rounded-full bg-cream-light border-2 border-gold"
-                  aria-hidden="true"></span>
-                <span
-                  class="hidden lg:flex items-center justify-center w-[52px] h-[52px] rounded-full bg-cream-light border border-chocolate/25 font-editorial font-semibold text-[1.4rem] text-espresso relative z-10">03</span>
-              </div>
-              <p class="lg:hidden text-[11px] font-medium uppercase tracking-[0.2em] text-gold mb-1">Step 03</p>
-              <h3
-                class="font-editorial font-semibold text-[1.48rem] sm:text-[1.6rem] leading-[1.18] text-espresso mb-2.5">
-                Arrive and Unwind
-              </h3>
-              <p class="text-[14px] leading-[1.68] text-chocolate/85 max-w-[300px]">
-                Visit Aura Wellness Spa and settle into your selected treatment experience.
-              </p>
-            </li>
-
-            <!-- Step 04 -->
-            <li class="relative pl-12 lg:pl-0">
-              <div class="flex items-center lg:mb-7">
-                <span
-                  class="lg:hidden absolute left-[13px] top-1.5 w-[13px] h-[13px] rounded-full bg-cream-light border-2 border-gold"
-                  aria-hidden="true"></span>
-                <span
-                  class="hidden lg:flex items-center justify-center w-[52px] h-[52px] rounded-full bg-cream-light border border-chocolate/25 font-editorial font-semibold text-[1.4rem] text-espresso relative z-10">04</span>
-              </div>
-              <p class="lg:hidden text-[11px] font-medium uppercase tracking-[0.2em] text-gold mb-1">Step 04</p>
-              <h3
-                class="font-editorial font-semibold text-[1.48rem] sm:text-[1.6rem] leading-[1.18] text-espresso mb-2.5">
-                Take Time for Yourself
-              </h3>
-              <p class="text-[14px] leading-[1.68] text-chocolate/85 max-w-[300px]">
-                Enjoy the opportunity to slow down and relax after your treatment.
-              </p>
-            </li>
-
-          </ol>
-        </div>
-
-      </div>
-    </section>
-
-
-    <!-- =========================================================
          SPECIAL OFFERS BANNER
     ========================================================== -->
     <section id="offers"
@@ -1511,7 +1440,8 @@
       <div class="hidden md:block absolute inset-y-0 right-0 w-[56%] lg:w-[52%] pointer-events-none">
         <img src="assets/images/offer-candles.jpg"
           alt="Warm glowing candles, rolled beige spa towels and white plumeria flowers"
-          class="w-full h-full object-cover object-right offer-image-blend" loading="lazy"  width="1344" height="756"  decoding="async" />
+          class="w-full h-full object-cover object-right offer-image-blend" loading="lazy" width="1344" height="756"
+          decoding="async" />
         <div class="absolute inset-0 bg-gradient-to-r from-[#38200F] via-[#38200F]/35 to-transparent"
           aria-hidden="true"></div>
       </div>
@@ -1526,16 +1456,17 @@
 
           <!-- Left: Offer Headline -->
           <div class="reveal">
-            <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-champagne/90 mb-2">Special Offers</p>
-            <h2 class="font-editorial text-[2.15rem] sm:text-[2.5rem] lg:text-[2.65rem] font-normal leading-[1.1] text-ivory mb-2.5">
-              Make Time for Yourself.
+            <p class="text-[11px] font-medium uppercase tracking-[0.2em] text-champagne/90 mb-2">Special Offer</p>
+            <h2
+              class="font-editorial text-[2.15rem] sm:text-[2.5rem] lg:text-[2.65rem] font-normal leading-[1.1] text-ivory mb-2.5">
+              Give Yourself an Unhurried Break.
             </h2>
             <p class="text-[13.5px] sm:text-[14px] leading-[1.6] text-cream/85 max-w-[300px] mb-5">
-              Flat 20% off applies to all therapies.
+              Enjoy flat 20% off every massage on our menu when you enquire or visit.
             </p>
             <a href="#appointment" data-select-service="Offer Enquiry"
               class="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full bg-champagne text-espresso text-[13.5px] font-medium hover:bg-champagne-light transition-all duration-300">
-              <span>Explore Offers</span>
+              <span>Enquire About This Offer</span>
               <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -1561,7 +1492,7 @@
               class="font-editorial text-[2.6rem] sm:text-[2.9rem] leading-[1.05] font-semibold text-ivory tracking-tight my-0.5">
               20% OFF</p>
             <p class="font-editorial text-[1.35rem] leading-tight text-cream/95">on Every Massage</p>
-            <p class="text-[11px] tracking-wide text-champagne/80 mt-2">Limited-time offer — mention it when booking.
+            <p class="text-[11px] tracking-wide text-champagne/80 mt-2">Mention this offer when booking your session.
             </p>
           </div>
 
@@ -1573,13 +1504,13 @@
         <div class="md:hidden mt-7 rounded-[10px] overflow-hidden h-44 border border-champagne/20">
           <img src="assets/images/offer-candles.jpg"
             alt="Warm glowing candles, rolled beige spa towels and white plumeria flowers"
-            class="w-full h-full object-cover object-right" loading="lazy"  width="1344" height="756"  decoding="async" />
+            class="w-full h-full object-cover object-right" loading="lazy" width="1344" height="756" decoding="async" />
         </div>
       </div>
     </section>
 
     <!-- =========================================================
-         GALLERY SECTION — Real Massage-in-Action Showcase (6 Photos)
+         GALLERY SECTION — Clean 12-Photo Grid (Zero Text Overlays)
     ========================================================== -->
     <section id="gallery" class="bg-[#F6E8D6] overflow-hidden scroll-mt-20">
       <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-16 sm:py-20 lg:py-24">
@@ -1593,140 +1524,106 @@
             </div>
             <h2
               class="font-editorial text-[2.15rem] sm:text-[2.55rem] lg:text-[2.8rem] font-medium leading-[1.1] text-espresso">
-              Inside Our Treatment Rooms
+              A Closer Look Inside Aura
             </h2>
           </div>
           <button type="button" id="view-gallery-btn"
             class="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-chocolate text-ivory text-[13.5px] font-medium hover:bg-espresso transition-all duration-300 shrink-0 self-start md:self-auto">
-            <span>Open Full Gallery (6)</span>
+            <span>View All Photos (12)</span>
             <span aria-hidden="true">→</span>
           </button>
         </div>
 
-        <!-- 6-Photo Massage & Spa Gallery Grid -->
-        <div class="grid grid-cols-1 xs:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 reveal">
+        <!-- 12-Photo Clean Gallery Grid (2 Columns on Phone, 3 Tablet, 4 Desktop — No Text) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 reveal">
 
-          <!-- 1. Balinese Massage Session -->
-          <button type="button" data-gallery-index="0" aria-label="View full image: Balinese neck and shoulder massage"
-            class="gallery-thumb group relative aspect-[16/10] rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate text-left">
-            <img src="assets/images/gallery-massage-balinese.jpg"
-              alt="Therapist performing Balinese neck and shoulder massage on male guest in sunlit private room"
-              class="w-full h-full object-cover object-[52%_28%] transition-transform duration-700 ease-out group-hover:scale-105"
-              loading="lazy" width="1344" height="756" decoding="async" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#241207]/72 via-[#241207]/0 to-transparent"
-              aria-hidden="true"></div>
-            <div class="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-2">
-              <div>
-                <p class="font-editorial text-[1.18rem] leading-tight text-ivory">Balinese Massage</p>
-                <p class="text-[11px] text-cream/85 mt-0.5">Neck &amp; shoulder therapy</p>
-              </div>
-              <span
-                class="w-8 h-8 rounded-full border border-ivory/45 bg-[#2B180B]/40 text-ivory text-xs flex items-center justify-center opacity-90 group-hover:bg-champagne group-hover:text-espresso group-hover:border-champagne transition-colors"
-                aria-hidden="true">+</span>
-            </div>
-          </button>
-
-          <!-- 2. Thai Stretching Session -->
-          <button type="button" data-gallery-index="1"
-            aria-label="View full image: Traditional Thai assisted stretching massage"
-            class="gallery-thumb group relative aspect-[16/10] rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate text-left">
-            <img src="assets/images/gallery-massage-thai.jpg"
-              alt="Therapist guiding seated Thai upper-back and shoulder stretch on floor mat"
-              class="w-full h-full object-cover object-[50%_25%] transition-transform duration-700 ease-out group-hover:scale-105"
-              loading="lazy" width="1344" height="756" decoding="async" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#241207]/72 via-[#241207]/0 to-transparent"
-              aria-hidden="true"></div>
-            <div class="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-2">
-              <div>
-                <p class="font-editorial text-[1.18rem] leading-tight text-ivory">Thai Massage</p>
-                <p class="text-[11px] text-cream/85 mt-0.5">Assisted stretching on mat</p>
-              </div>
-              <span
-                class="w-8 h-8 rounded-full border border-ivory/45 bg-[#2B180B]/40 text-ivory text-xs flex items-center justify-center opacity-90 group-hover:bg-champagne group-hover:text-espresso group-hover:border-champagne transition-colors"
-                aria-hidden="true">+</span>
-            </div>
-          </button>
-
-          <!-- 3. Swedish Massage Session -->
-          <button type="button" data-gallery-index="2"
-            aria-label="View full image: Swedish back massage with warm candlelight"
-            class="gallery-thumb group relative aspect-[16/10] rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate text-left">
-            <img src="assets/images/gallery-massage-swedish.jpg"
-              alt="Therapist performing long Swedish back strokes on male guest in sunlit room with candles"
-              class="w-full h-full object-cover object-[50%_28%] transition-transform duration-700 ease-out group-hover:scale-105"
-              loading="lazy" width="1344" height="756" decoding="async" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#241207]/72 via-[#241207]/0 to-transparent"
-              aria-hidden="true"></div>
-            <div class="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-2">
-              <div>
-                <p class="font-editorial text-[1.18rem] leading-tight text-ivory">Swedish Massage</p>
-                <p class="text-[11px] text-cream/85 mt-0.5">Long, gentle strokes</p>
-              </div>
-              <span
-                class="w-8 h-8 rounded-full border border-ivory/45 bg-[#2B180B]/40 text-ivory text-xs flex items-center justify-center opacity-90 group-hover:bg-champagne group-hover:text-espresso group-hover:border-champagne transition-colors"
-                aria-hidden="true">+</span>
-            </div>
-          </button>
-
-          <!-- 4. Aromatherapy Oil Prep -->
-          <button type="button" data-gallery-index="3" aria-label="View full image: Aromatherapy oil preparation"
-            class="gallery-thumb group relative aspect-[16/10] rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate text-left">
-            <img src="assets/images/gallery-massage-aroma.jpg"
-              alt="Therapist pouring golden essential oil into ceramic bowl beside misting diffuser and eucalyptus"
-              class="w-full h-full object-cover object-[50%_40%] transition-transform duration-700 ease-out group-hover:scale-105"
-              loading="lazy" width="1344" height="756" decoding="async" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#241207]/72 via-[#241207]/0 to-transparent"
-              aria-hidden="true"></div>
-            <div class="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-2">
-              <div>
-                <p class="font-editorial text-[1.18rem] leading-tight text-ivory">Aromatherapy Oils</p>
-                <p class="text-[11px] text-cream/85 mt-0.5">Warm fragrant oil blend</p>
-              </div>
-              <span
-                class="w-8 h-8 rounded-full border border-ivory/45 bg-[#2B180B]/40 text-ivory text-xs flex items-center justify-center opacity-90 group-hover:bg-champagne group-hover:text-espresso group-hover:border-champagne transition-colors"
-                aria-hidden="true">+</span>
-            </div>
-          </button>
-
-          <!-- 5. Private Treatment Suite Setup -->
-          <button type="button" data-gallery-index="4"
-            aria-label="View full image: Private treatment suite prepared for session"
-            class="gallery-thumb group relative aspect-[16/10] rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate text-left">
-            <img src="assets/images/gallery-massage-session.jpg"
-              alt="Quiet enclosed walnut and travertine treatment suite with prepared massage table and candles"
+          <button type="button" data-gallery-index="0" aria-label="View gallery photo 1"
+            class="gallery-thumb group relative aspect-[3/4] rounded-[10px] sm:rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate">
+            <img src="assets/images/gallery-real-01.jpg" alt="Private spa treatment room interior at Aura Wellness Spa"
               class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-              loading="lazy" width="1344" height="756" decoding="async" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#241207]/72 via-[#241207]/0 to-transparent"
-              aria-hidden="true"></div>
-            <div class="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-2">
-              <div>
-                <p class="font-editorial text-[1.18rem] leading-tight text-ivory">Private Session</p>
-                <p class="text-[11px] text-cream/85 mt-0.5">Enclosed room, quiet lighting</p>
-              </div>
-              <span
-                class="w-8 h-8 rounded-full border border-ivory/45 bg-[#2B180B]/40 text-ivory text-xs flex items-center justify-center opacity-90 group-hover:bg-champagne group-hover:text-espresso group-hover:border-champagne transition-colors"
-                aria-hidden="true">+</span>
-            </div>
+              loading="lazy" width="810" height="1080" decoding="async" />
           </button>
 
-          <!-- 6. Jacuzzi Hydrotherapy Bath -->
-          <button type="button" data-gallery-index="5" aria-label="View full image: Private jacuzzi hydrotherapy bath"
-            class="gallery-thumb group relative aspect-[16/10] rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate text-left">
-            <img src="assets/images/gallery-massage-jacuzzi.jpg"
-              alt="Sunlit walnut and travertine jacuzzi combo suite with steaming soaking tub and prepared massage table"
+          <button type="button" data-gallery-index="1" aria-label="View gallery photo 2"
+            class="gallery-thumb group relative aspect-[3/4] rounded-[10px] sm:rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate">
+            <img src="assets/images/gallery-real-02.jpg" alt="Single private massage suite at Aura Wellness Spa"
               class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
-              loading="lazy" width="1344" height="756" decoding="async" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#241207]/72 via-[#241207]/0 to-transparent"
-              aria-hidden="true"></div>
-            <div class="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-2">
-              <div>
-                <p class="font-editorial text-[1.18rem] leading-tight text-ivory">Jacuzzi Suite</p>
-                <p class="text-[11px] text-cream/85 mt-0.5">Warm soak &amp; massage combo</p>
-              </div>
-              <span
-                class="w-8 h-8 rounded-full border border-ivory/45 bg-[#2B180B]/40 text-ivory text-xs flex items-center justify-center opacity-90 group-hover:bg-champagne group-hover:text-espresso group-hover:border-champagne transition-colors"
-                aria-hidden="true">+</span>
-            </div>
+              loading="lazy" width="810" height="1080" decoding="async" />
+          </button>
+
+          <button type="button" data-gallery-index="2" aria-label="View gallery photo 3"
+            class="gallery-thumb group relative aspect-[3/4] rounded-[10px] sm:rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate">
+            <img src="assets/images/gallery-real-03.jpg"
+              alt="Twin treatment suite with floral wall decor at Aura Wellness Spa"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" width="810" height="1080" decoding="async" />
+          </button>
+
+          <button type="button" data-gallery-index="3" aria-label="View gallery photo 4"
+            class="gallery-thumb group relative aspect-[3/4] rounded-[10px] sm:rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate">
+            <img src="assets/images/gallery-real-04.jpg"
+              alt="Dual massage beds inside private room at Aura Wellness Spa"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" width="810" height="1080" decoding="async" />
+          </button>
+
+          <button type="button" data-gallery-index="4" aria-label="View gallery photo 5"
+            class="gallery-thumb group relative aspect-[3/4] rounded-[10px] sm:rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate">
+            <img src="assets/images/gallery-real-05.jpg"
+              alt="Private suite corridor leading to treatment rooms at Aura Wellness Spa"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" width="810" height="1080" decoding="async" />
+          </button>
+
+          <button type="button" data-gallery-index="5" aria-label="View gallery photo 6"
+            class="gallery-thumb group relative aspect-[3/4] rounded-[10px] sm:rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate">
+            <img src="assets/images/gallery-real-06.jpg" alt="Hallway inside Aura Wellness Spa Banjara Hills"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" width="810" height="1080" decoding="async" />
+          </button>
+
+          <button type="button" data-gallery-index="6" aria-label="View gallery photo 7"
+            class="gallery-thumb group relative aspect-[3/4] rounded-[10px] sm:rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate">
+            <img src="assets/images/gallery-real-07.jpg"
+              alt="Private massage suite with attached shower at Aura Wellness Spa"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" width="810" height="1080" decoding="async" />
+          </button>
+
+          <button type="button" data-gallery-index="7" aria-label="View gallery photo 8"
+            class="gallery-thumb group relative aspect-[3/4] rounded-[10px] sm:rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate">
+            <img src="assets/images/gallery-real-08.jpg" alt="Jacuzzi and massage combo suite at Aura Wellness Spa"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" width="810" height="1080" decoding="async" />
+          </button>
+
+          <button type="button" data-gallery-index="8" aria-label="View gallery photo 9"
+            class="gallery-thumb group relative aspect-[3/4] rounded-[10px] sm:rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate">
+            <img src="assets/images/gallery-real-09.jpg" alt="Private jacuzzi bath inside Aura Wellness Spa suite"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" width="810" height="1080" decoding="async" />
+          </button>
+
+          <button type="button" data-gallery-index="9" aria-label="View gallery photo 10"
+            class="gallery-thumb group relative aspect-[3/4] rounded-[10px] sm:rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate">
+            <img src="assets/images/gallery-real-10.jpg"
+              alt="Prepared massage bed in private suite at Aura Wellness Spa"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" width="810" height="1080" decoding="async" />
+          </button>
+
+          <button type="button" data-gallery-index="10" aria-label="View gallery photo 11"
+            class="gallery-thumb group relative aspect-[3/4] rounded-[10px] sm:rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate">
+            <img src="assets/images/gallery-real-11.jpg" alt="Enclosed room 3 treatment suite at Aura Wellness Spa"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" width="810" height="1080" decoding="async" />
+          </button>
+
+          <button type="button" data-gallery-index="11" aria-label="View gallery photo 12"
+            class="gallery-thumb group relative aspect-[3/4] rounded-[10px] sm:rounded-[12px] overflow-hidden shadow-[0_8px_22px_rgba(56,32,15,0.12)] focus:outline-none focus-visible:ring-2 focus-visible:ring-chocolate">
+            <img src="assets/images/gallery-real-12.jpg" alt="Fluted panel private massage room at Aura Wellness Spa"
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+              loading="lazy" width="810" height="1080" decoding="async" />
           </button>
 
         </div>
@@ -1757,113 +1654,198 @@
             </div>
             <h2
               class="font-editorial font-medium text-[2.15rem] sm:text-[2.65rem] lg:text-[2.9rem] leading-[1.1] tracking-[-0.015em] text-ivory">
-              Stories of Quiet Rest
+              What Guests Notice Most
             </h2>
           </div>
 
-          <a href="https://www.google.com/maps?cid=3921279990624659423" target="_blank" rel="noopener noreferrer"
-            class="group inline-flex items-center gap-4 px-5 py-3 rounded-[12px] bg-[#2D180A] border border-champagne/30 hover:border-champagne transition-colors self-start md:self-auto">
+          <div
+            class="inline-flex items-center gap-4 px-5 py-3 rounded-[12px] bg-[#2D180A] border border-champagne/30 self-start md:self-auto">
             <span class="font-editorial text-[2rem] leading-none text-champagne font-medium tabular-nums">4.7</span>
             <div class="border-l border-champagne/25 pl-4">
               <p class="text-[12px] text-champagne tracking-[0.14em] leading-none mb-1" aria-hidden="true">★★★★★</p>
-              <p class="text-[12.5px] font-medium text-ivory group-hover:text-champagne transition-colors leading-none">
-                Rated on Google →</p>
+              <p class="text-[12.5px] font-medium text-ivory leading-none">Rated on Google</p>
             </div>
-          </a>
+          </div>
         </div>
 
-        <!-- 3 Warm Cream Editorial Quote Cards on Deep Espresso -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-6 reveal">
+        <!-- 3 Warm Cream Editorial Quote Cards (Continuous horizontal marquee on phone, 3-col grid on md+) -->
+        <div class="reviews-marquee -mx-5 md:mx-0 reveal">
+          <div class="reviews-marquee-track md:grid md:grid-cols-3 md:gap-5 lg:gap-6">
 
-          <!-- Card 1 -->
-          <article
-            class="bg-[#F6E8D6] text-espresso rounded-[12px] p-6 sm:p-7 lg:p-8 flex flex-col justify-between shadow-[0_14px_34px_rgba(0,0,0,0.22)] border-t-[3px] border-t-gold">
-            <div>
-              <div class="flex items-center justify-between gap-3 mb-5">
-                <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-chocolate/80">Balinese
-                  Massage</span>
-                <span class="font-editorial text-[2rem] leading-none text-gold select-none" aria-hidden="true">“</span>
-              </div>
-              <p class="text-[14.5px] sm:text-[15px] leading-[1.72] text-espresso mb-7">
-                Clean private rooms, dim warm lighting and unhurried care from arrival to finish. Left feeling genuinely
-                rested after a long week.
-              </p>
-            </div>
-            <div class="flex items-center justify-between gap-3 pt-4 border-t border-chocolate/15">
-              <div class="flex items-center gap-3 min-w-0">
-                <div
-                  class="w-9 h-9 rounded-full bg-espresso text-champagne flex items-center justify-center shrink-0 font-editorial text-[12.5px] font-medium"
-                  aria-hidden="true">BH</div>
-                <div class="min-w-0">
-                  <p class="text-[13.5px] font-semibold text-espresso leading-tight truncate">Banjara Hills Guest</p>
-                  <p class="text-[11.5px] text-chocolate/75 mt-0.5">Road No. 11 Visit</p>
+            <!-- Card 1 -->
+            <article
+              class="w-[80vw] max-w-[320px] shrink-0 mr-4 md:w-auto md:max-w-none md:mr-0 bg-[#F6E8D6] text-espresso rounded-[12px] p-6 sm:p-7 lg:p-8 flex flex-col justify-between shadow-[0_14px_34px_rgba(0,0,0,0.22)] border-t-[3px] border-t-gold snap-start">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-chocolate/80">Balinese
+                    Massage</span>
+                  <span class="font-editorial text-[2rem] leading-none text-gold select-none"
+                    aria-hidden="true">“</span>
                 </div>
+                <p class="text-[14.5px] sm:text-[15px] leading-[1.72] text-espresso mb-7">
+                  Clean private rooms, dim warm lighting and unhurried care from arrival to finish. Left feeling
+                  genuinely
+                  rested after a long week.
+                </p>
               </div>
-              <a href="https://www.google.com/maps?cid=3921279990624659423" target="_blank" rel="noopener noreferrer"
-                class="text-[11.5px] font-semibold text-chocolate hover:text-espresso transition-colors shrink-0">Google
-                ↗</a>
-            </div>
-          </article>
-
-          <!-- Card 2 -->
-          <article
-            class="bg-[#F6E8D6] text-espresso rounded-[12px] p-6 sm:p-7 lg:p-8 flex flex-col justify-between shadow-[0_14px_34px_rgba(0,0,0,0.22)] border-t-[3px] border-t-gold">
-            <div>
-              <div class="flex items-center justify-between gap-3 mb-5">
-                <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-chocolate/80">Deep Tissue</span>
-                <span class="font-editorial text-[2rem] leading-none text-gold select-none" aria-hidden="true">“</span>
-              </div>
-              <p class="text-[14.5px] sm:text-[15px] leading-[1.72] text-espresso mb-7">
-                Skilled therapists who check in on pressure comfort before starting and focus right on tight shoulders
-                and upper back tension.
-              </p>
-            </div>
-            <div class="flex items-center justify-between gap-3 pt-4 border-t border-chocolate/15">
-              <div class="flex items-center gap-3 min-w-0">
-                <div
-                  class="w-9 h-9 rounded-full bg-espresso text-champagne flex items-center justify-center shrink-0 font-editorial text-[12.5px] font-medium"
-                  aria-hidden="true">JH</div>
-                <div class="min-w-0">
-                  <p class="text-[13.5px] font-semibold text-espresso leading-tight truncate">Jubilee Hills Guest</p>
-                  <p class="text-[11.5px] text-chocolate/75 mt-0.5">Evening Session</p>
+              <div class="flex items-center justify-between gap-3 pt-4 border-t border-chocolate/15">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div
+                    class="w-9 h-9 rounded-full bg-espresso text-champagne flex items-center justify-center shrink-0 font-editorial text-[12.5px] font-medium"
+                    aria-hidden="true">BH</div>
+                  <div class="min-w-0">
+                    <p class="text-[13.5px] font-semibold text-espresso leading-tight truncate">Banjara Hills Guest</p>
+                    <p class="text-[11.5px] text-chocolate/75 mt-0.5">Road No. 11 Visit</p>
+                  </div>
                 </div>
+                <span class="text-[11.5px] font-semibold text-chocolate shrink-0">Google</span>
               </div>
-              <a href="https://www.google.com/maps?cid=3921279990624659423" target="_blank" rel="noopener noreferrer"
-                class="text-[11.5px] font-semibold text-chocolate hover:text-espresso transition-colors shrink-0">Google
-                ↗</a>
-            </div>
-          </article>
+            </article>
 
-          <!-- Card 3 -->
-          <article
-            class="bg-[#F6E8D6] text-espresso rounded-[12px] p-6 sm:p-7 lg:p-8 flex flex-col justify-between shadow-[0_14px_34px_rgba(0,0,0,0.22)] border-t-[3px] border-t-gold">
-            <div>
-              <div class="flex items-center justify-between gap-3 mb-5">
-                <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-chocolate/80">Jacuzzi &amp;
-                  Spa</span>
-                <span class="font-editorial text-[2rem] leading-none text-gold select-none" aria-hidden="true">“</span>
-              </div>
-              <p class="text-[14.5px] sm:text-[15px] leading-[1.72] text-espresso mb-7">
-                Starting with the warm jacuzzi soak before the massage made the whole visit feel complete. Easy to find
-                on Road No. 11.
-              </p>
-            </div>
-            <div class="flex items-center justify-between gap-3 pt-4 border-t border-chocolate/15">
-              <div class="flex items-center gap-3 min-w-0">
-                <div
-                  class="w-9 h-9 rounded-full bg-espresso text-champagne flex items-center justify-center shrink-0 font-editorial text-[12.5px] font-medium"
-                  aria-hidden="true">MT</div>
-                <div class="min-w-0">
-                  <p class="text-[13.5px] font-semibold text-espresso leading-tight truncate">Masab Tank Guest</p>
-                  <p class="text-[11.5px] text-chocolate/75 mt-0.5">Weekend Visit</p>
+            <!-- Card 2 -->
+            <article
+              class="w-[80vw] max-w-[320px] shrink-0 mr-4 md:w-auto md:max-w-none md:mr-0 bg-[#F6E8D6] text-espresso rounded-[12px] p-6 sm:p-7 lg:p-8 flex flex-col justify-between shadow-[0_14px_34px_rgba(0,0,0,0.22)] border-t-[3px] border-t-gold snap-start">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-chocolate/80">Deep
+                    Tissue</span>
+                  <span class="font-editorial text-[2rem] leading-none text-gold select-none"
+                    aria-hidden="true">“</span>
                 </div>
+                <p class="text-[14.5px] sm:text-[15px] leading-[1.72] text-espresso mb-7">
+                  Skilled therapists who check in on pressure comfort before starting and focus right on tight shoulders
+                  and upper back tension.
+                </p>
               </div>
-              <a href="https://www.google.com/maps?cid=3921279990624659423" target="_blank" rel="noopener noreferrer"
-                class="text-[11.5px] font-semibold text-chocolate hover:text-espresso transition-colors shrink-0">Google
-                ↗</a>
-            </div>
-          </article>
+              <div class="flex items-center justify-between gap-3 pt-4 border-t border-chocolate/15">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div
+                    class="w-9 h-9 rounded-full bg-espresso text-champagne flex items-center justify-center shrink-0 font-editorial text-[12.5px] font-medium"
+                    aria-hidden="true">JH</div>
+                  <div class="min-w-0">
+                    <p class="text-[13.5px] font-semibold text-espresso leading-tight truncate">Jubilee Hills Guest</p>
+                    <p class="text-[11.5px] text-chocolate/75 mt-0.5">Evening Session</p>
+                  </div>
+                </div>
+                <span class="text-[11.5px] font-semibold text-chocolate shrink-0">Google</span>
+              </div>
+            </article>
 
+            <!-- Card 3 -->
+            <article
+              class="w-[80vw] max-w-[320px] shrink-0 mr-4 md:w-auto md:max-w-none md:mr-0 bg-[#F6E8D6] text-espresso rounded-[12px] p-6 sm:p-7 lg:p-8 flex flex-col justify-between shadow-[0_14px_34px_rgba(0,0,0,0.22)] border-t-[3px] border-t-gold snap-start">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-chocolate/80">Jacuzzi &amp;
+                    Spa</span>
+                  <span class="font-editorial text-[2rem] leading-none text-gold select-none"
+                    aria-hidden="true">“</span>
+                </div>
+                <p class="text-[14.5px] sm:text-[15px] leading-[1.72] text-espresso mb-7">
+                  Starting with the warm jacuzzi soak before the massage made the whole visit feel complete. Easy to
+                  find
+                  on Road No. 11.
+                </p>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-4 border-t border-chocolate/15">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div
+                    class="w-9 h-9 rounded-full bg-espresso text-champagne flex items-center justify-center shrink-0 font-editorial text-[12.5px] font-medium"
+                    aria-hidden="true">MT</div>
+                  <div class="min-w-0">
+                    <p class="text-[13.5px] font-semibold text-espresso leading-tight truncate">Masab Tank Guest</p>
+                    <p class="text-[11.5px] text-chocolate/75 mt-0.5">Weekend Visit</p>
+                  </div>
+                </div>
+                <span class="text-[11.5px] font-semibold text-chocolate shrink-0">Google</span>
+              </div>
+            </article>
+
+            <!-- Seamless mobile marquee duplicates (hidden on md+ and aria-hidden) -->
+            <article aria-hidden="true"
+              class="md:hidden w-[80vw] max-w-[320px] shrink-0 mr-4 bg-[#F6E8D6] text-espresso rounded-[12px] p-6 flex flex-col justify-between shadow-[0_14px_34px_rgba(0,0,0,0.22)] border-t-[3px] border-t-gold">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-chocolate/80">Balinese
+                    Massage</span>
+                  <span class="font-editorial text-[2rem] leading-none text-gold select-none">“</span>
+                </div>
+                <p class="text-[14.5px] leading-[1.72] text-espresso mb-7">
+                  Clean private rooms, dim warm lighting and unhurried care from arrival to finish. Left feeling
+                  genuinely
+                  rested after a long week.
+                </p>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-4 border-t border-chocolate/15">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div
+                    class="w-9 h-9 rounded-full bg-espresso text-champagne flex items-center justify-center shrink-0 font-editorial text-[12.5px] font-medium">
+                    BH</div>
+                  <div class="min-w-0">
+                    <p class="text-[13.5px] font-semibold text-espresso leading-tight truncate">Banjara Hills Guest</p>
+                    <p class="text-[11.5px] text-chocolate/75 mt-0.5">Road No. 11 Visit</p>
+                  </div>
+                </div>
+                <span class="text-[11.5px] font-semibold text-chocolate shrink-0">Google</span>
+              </div>
+            </article>
+
+            <article aria-hidden="true"
+              class="md:hidden w-[80vw] max-w-[320px] shrink-0 mr-4 bg-[#F6E8D6] text-espresso rounded-[12px] p-6 flex flex-col justify-between shadow-[0_14px_34px_rgba(0,0,0,0.22)] border-t-[3px] border-t-gold">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-chocolate/80">Deep
+                    Tissue</span>
+                  <span class="font-editorial text-[2rem] leading-none text-gold select-none">“</span>
+                </div>
+                <p class="text-[14.5px] leading-[1.72] text-espresso mb-7">
+                  Skilled therapists who check in on pressure comfort before starting and focus right on tight shoulders
+                  and upper back tension.
+                </p>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-4 border-t border-chocolate/15">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div
+                    class="w-9 h-9 rounded-full bg-espresso text-champagne flex items-center justify-center shrink-0 font-editorial text-[12.5px] font-medium">
+                    JH</div>
+                  <div class="min-w-0">
+                    <p class="text-[13.5px] font-semibold text-espresso leading-tight truncate">Jubilee Hills Guest</p>
+                    <p class="text-[11.5px] text-chocolate/75 mt-0.5">Evening Session</p>
+                  </div>
+                </div>
+                <span class="text-[11.5px] font-semibold text-chocolate shrink-0">Google</span>
+              </div>
+            </article>
+
+            <article aria-hidden="true"
+              class="md:hidden w-[80vw] max-w-[320px] shrink-0 mr-4 bg-[#F6E8D6] text-espresso rounded-[12px] p-6 flex flex-col justify-between shadow-[0_14px_34px_rgba(0,0,0,0.22)] border-t-[3px] border-t-gold">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-5">
+                  <span class="text-[11px] font-semibold uppercase tracking-[0.16em] text-chocolate/80">Jacuzzi &amp;
+                    Spa</span>
+                  <span class="font-editorial text-[2rem] leading-none text-gold select-none">“</span>
+                </div>
+                <p class="text-[14.5px] leading-[1.72] text-espresso mb-7">
+                  Starting with the warm jacuzzi soak before the massage made the whole visit feel complete. Easy to
+                  find
+                  on Road No. 11.
+                </p>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-4 border-t border-chocolate/15">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div
+                    class="w-9 h-9 rounded-full bg-espresso text-champagne flex items-center justify-center shrink-0 font-editorial text-[12.5px] font-medium">
+                    MT</div>
+                  <div class="min-w-0">
+                    <p class="text-[13.5px] font-semibold text-espresso leading-tight truncate">Masab Tank Guest</p>
+                    <p class="text-[11.5px] text-chocolate/75 mt-0.5">Weekend Visit</p>
+                  </div>
+                </div>
+                <span class="text-[11.5px] font-semibold text-chocolate shrink-0">Google</span>
+              </div>
+            </article>
+
+          </div>
         </div>
 
 
@@ -1888,31 +1870,16 @@
 
             <h2
               class="font-editorial font-medium text-[2.2rem] sm:text-[2.65rem] lg:text-[2.95rem] leading-[1.08] tracking-[-0.01em] text-espresso mb-4">
-              Everything You'd Like to Know Before Your Visit.
+              Quick Answers Before You Visit.
             </h2>
 
 
             <div
-              class="rounded-[10px] overflow-hidden shadow-[0_12px_28px_rgba(56,32,15,0.1)] aspect-square sm:aspect-[6/5] mb-6">
-              <img src="assets/images/gallery-orchids.jpg"
+              class="rounded-[10px] overflow-hidden shadow-[0_12px_28px_rgba(56,32,15,0.1)] aspect-square sm:aspect-[6/5]">
+              <img src="assets/images/png-images/4.png"
                 alt="Fresh white orchids beside glowing cream candles in a calm spa corner"
-                class="w-full h-full object-cover object-center" loading="lazy"  width="1024" height="1024"  decoding="async" />
-            </div>
-
-            <div class="flex flex-col xs:flex-row xs:items-center gap-3 xs:gap-6 text-[13.5px] text-chocolate">
-              <a href="tel:+917338408463"
-                class="inline-flex items-center gap-2 font-medium text-espresso hover:text-chocolate transition-colors min-h-[40px]">
-                <svg class="w-4 h-4 text-gold shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
-                </svg>
-                <span>+91 73384 08463</span>
-              </a>
-              <a href="#appointment"
-                class="inline-flex items-center gap-1.5 font-medium text-espresso underline underline-offset-4 decoration-gold/70 hover:decoration-espresso transition-colors min-h-[40px]">
-                <span>Send an enquiry</span>
-                <span aria-hidden="true">→</span>
-              </a>
+                class="w-full h-full object-cover object-center" loading="lazy" width="1024" height="1024"
+                decoding="async" />
             </div>
           </div>
 
@@ -1928,8 +1895,8 @@
                     <span class="flex items-baseline gap-4 min-w-0">
                       <span class="font-editorial font-medium text-[1.15rem] text-gold tabular-nums shrink-0">01</span>
                       <span
-                        class="font-editorial font-semibold text-[1.28rem] sm:text-[1.42rem] leading-[1.26] text-espresso group-hover:text-chocolate transition-colors">What
-                        massage experiences are available at Aura Wellness Spa?</span>
+                        class="font-editorial font-semibold text-[1.28rem] sm:text-[1.42rem] leading-[1.26] text-espresso group-hover:text-chocolate transition-colors">Which
+                        massage treatments do you offer?</span>
                     </span>
                     <span class="w-7 h-7 shrink-0 flex items-center justify-center text-espresso mt-0.5"
                       aria-hidden="true">
@@ -1943,9 +1910,10 @@
                 </h3>
                 <div id="faq-panel-1" role="region" aria-labelledby="faq-btn-1" class="faq-panel">
                   <div class="faq-panel-inner">
-                    <p class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
-                      Aura Wellness Spa offers a range of massage experiences, including Balinese, Thai, Deep Tissue,
-                      Swedish, Aromatherapy, 4 Hands and Jacuzzi Massage.
+                    <p
+                      class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
+                      We offer seven treatments: Balinese, Thai, Deep Tissue, Swedish, Aromatherapy, 4 Hands and Jacuzzi
+                      Massage. Every session takes place in a private room at our Banjara Hills spa.
                     </p>
                   </div>
                 </div>
@@ -1960,7 +1928,7 @@
                       <span class="font-editorial font-medium text-[1.15rem] text-gold tabular-nums shrink-0">02</span>
                       <span
                         class="font-editorial font-semibold text-[1.28rem] sm:text-[1.42rem] leading-[1.26] text-espresso group-hover:text-chocolate transition-colors">How
-                        can I enquire about an appointment?</span>
+                        can I book or enquire about a session?</span>
                     </span>
                     <span class="w-7 h-7 shrink-0 flex items-center justify-center text-espresso mt-0.5"
                       aria-hidden="true">
@@ -1974,9 +1942,10 @@
                 </h3>
                 <div id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" class="faq-panel">
                   <div class="faq-panel-inner">
-                    <p class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
-                      You can reach Aura Wellness Spa by phone on +91 73384 08463 or submit your preferred massage, date
-                      and time through the appointment enquiry form on this page.
+                    <p
+                      class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
+                      Call us directly on +91 73384 08463, message us on WhatsApp, or send your preferred massage, date
+                      and time through the enquiry form below. Our team will confirm your slot directly.
                     </p>
                   </div>
                 </div>
@@ -1990,8 +1959,8 @@
                     <span class="flex items-baseline gap-4 min-w-0">
                       <span class="font-editorial font-medium text-[1.15rem] text-gold tabular-nums shrink-0">03</span>
                       <span
-                        class="font-editorial font-semibold text-[1.28rem] sm:text-[1.42rem] leading-[1.26] text-espresso group-hover:text-chocolate transition-colors">Should
-                        I contact the spa before visiting?</span>
+                        class="font-editorial font-semibold text-[1.28rem] sm:text-[1.42rem] leading-[1.26] text-espresso group-hover:text-chocolate transition-colors">Do
+                        I need to book before coming in?</span>
                     </span>
                     <span class="w-7 h-7 shrink-0 flex items-center justify-center text-espresso mt-0.5"
                       aria-hidden="true">
@@ -2005,9 +1974,10 @@
                 </h3>
                 <div id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" class="faq-panel">
                   <div class="faq-panel-inner">
-                    <p class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
-                      We recommend contacting us in advance so our team can confirm treatment availability and help you
-                      arrange a preferred appointment time.
+                    <p
+                      class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
+                      Calling or messaging ahead is the easiest way to get your preferred time and treatment room,
+                      especially during evenings and weekends.
                     </p>
                   </div>
                 </div>
@@ -2021,8 +1991,8 @@
                     <span class="flex items-baseline gap-4 min-w-0">
                       <span class="font-editorial font-medium text-[1.15rem] text-gold tabular-nums shrink-0">04</span>
                       <span
-                        class="font-editorial font-semibold text-[1.28rem] sm:text-[1.42rem] leading-[1.26] text-espresso group-hover:text-chocolate transition-colors">How
-                        can I choose a suitable massage?</span>
+                        class="font-editorial font-semibold text-[1.28rem] sm:text-[1.42rem] leading-[1.26] text-espresso group-hover:text-chocolate transition-colors">Not
+                        sure which massage to pick?</span>
                     </span>
                     <span class="w-7 h-7 shrink-0 flex items-center justify-center text-espresso mt-0.5"
                       aria-hidden="true">
@@ -2036,10 +2006,11 @@
                 </h3>
                 <div id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" class="faq-panel">
                   <div class="faq-panel-inner">
-                    <p class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
-                      For gentle relaxation choose Swedish or Aromatherapy; for tight shoulders and back choose Deep
-                      Tissue; for stretching choose Thai; for a signature experience try 4 Hands or Jacuzzi. Our team is
-                      happy to suggest one.
+                    <p
+                      class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
+                      Choose Swedish or Aromatherapy for light, gentle rest; Balinese for balanced oil work; Deep Tissue
+                      for firm pressure on tight muscles; Thai for guided stretching; or 4 Hands and Jacuzzi for a
+                      signature session. We're glad to help you choose when you call.
                     </p>
                   </div>
                 </div>
@@ -2054,7 +2025,7 @@
                       <span class="font-editorial font-medium text-[1.15rem] text-gold tabular-nums shrink-0">05</span>
                       <span
                         class="font-editorial font-semibold text-[1.28rem] sm:text-[1.42rem] leading-[1.26] text-espresso group-hover:text-chocolate transition-colors">What
-                        should I know before my treatment?</span>
+                        should I expect when I arrive?</span>
                     </span>
                     <span class="w-7 h-7 shrink-0 flex items-center justify-center text-espresso mt-0.5"
                       aria-hidden="true">
@@ -2068,9 +2039,10 @@
                 </h3>
                 <div id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" class="faq-panel">
                   <div class="faq-panel-inner">
-                    <p class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
-                      Our team will guide you on attire, preparation and anything else relevant to your selected
-                      treatment when you arrive or enquire.
+                    <p
+                      class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
+                      Check in at our 3rd floor reception on Road No. 11. Our team will walk you through your room,
+                      attire and simple preparation before your session begins.
                     </p>
                   </div>
                 </div>
@@ -2085,7 +2057,7 @@
                       <span class="font-editorial font-medium text-[1.15rem] text-gold tabular-nums shrink-0">06</span>
                       <span
                         class="font-editorial font-semibold text-[1.28rem] sm:text-[1.42rem] leading-[1.26] text-espresso group-hover:text-chocolate transition-colors">Can
-                        I communicate my preferred massage pressure?</span>
+                        I ask for lighter or firmer pressure?</span>
                     </span>
                     <span class="w-7 h-7 shrink-0 flex items-center justify-center text-espresso mt-0.5"
                       aria-hidden="true">
@@ -2099,9 +2071,10 @@
                 </h3>
                 <div id="faq-panel-6" role="region" aria-labelledby="faq-btn-6" class="faq-panel">
                   <div class="faq-panel-inner">
-                    <p class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
-                      Yes. You can share your comfort level and preferred pressure with your therapist before your
-                      session begins so the experience feels comfortable for you.
+                    <p
+                      class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
+                      Yes, always. Tell your therapist your comfort level before starting — and feel free to ask for
+                      lighter or firmer pressure at any point during the massage.
                     </p>
                   </div>
                 </div>
@@ -2116,7 +2089,7 @@
                       <span class="font-editorial font-medium text-[1.15rem] text-gold tabular-nums shrink-0">07</span>
                       <span
                         class="font-editorial font-semibold text-[1.28rem] sm:text-[1.42rem] leading-[1.26] text-espresso group-hover:text-chocolate transition-colors">Where
-                        can I find Aura Wellness Spa?</span>
+                        is Aura Wellness Spa located?</span>
                     </span>
                     <span class="w-7 h-7 shrink-0 flex items-center justify-center text-espresso mt-0.5"
                       aria-hidden="true">
@@ -2130,9 +2103,10 @@
                 </h3>
                 <div id="faq-panel-7" role="region" aria-labelledby="faq-btn-7" class="faq-panel">
                   <div class="faq-panel-inner">
-                    <p class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
-                      Building 8, Delta Seacon, 3rd Floor, Unit 2-618/2, Road No. 11, Avenue 4, Banjara Hills,
-                      Hyderabad, Telangana 500034 — minutes from Jubilee Hills and Masab Tank.
+                    <p
+                      class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
+                      You'll find us at Building 8, Delta Seacon, 3rd Floor, Unit 2-618/2, Road No. 11, Avenue 4,
+                      Banjara Hills, Hyderabad, Telangana 500034 — an easy drive from Jubilee Hills and Masab Tank.
                       <a href="https://www.google.com/maps?cid=3921279990624659423" target="_blank"
                         rel="noopener noreferrer"
                         class="ml-1 font-medium text-espresso underline underline-offset-4 decoration-gold/80 hover:text-chocolate">Get
@@ -2150,8 +2124,8 @@
                     <span class="flex items-baseline gap-4 min-w-0">
                       <span class="font-editorial font-medium text-[1.15rem] text-gold tabular-nums shrink-0">08</span>
                       <span
-                        class="font-editorial font-semibold text-[1.28rem] sm:text-[1.42rem] leading-[1.26] text-espresso group-hover:text-chocolate transition-colors">How
-                        can I confirm the current opening hours?</span>
+                        class="font-editorial font-semibold text-[1.28rem] sm:text-[1.42rem] leading-[1.26] text-espresso group-hover:text-chocolate transition-colors">What
+                        are your opening hours?</span>
                     </span>
                     <span class="w-7 h-7 shrink-0 flex items-center justify-center text-espresso mt-0.5"
                       aria-hidden="true">
@@ -2165,9 +2139,10 @@
                 </h3>
                 <div id="faq-panel-8" role="region" aria-labelledby="faq-btn-8" class="faq-panel">
                   <div class="faq-panel-inner">
-                    <p class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
-                      We are open every day (Monday to Sunday) from 10:00 AM to 9:00 PM. Feel free to call +91 73384
-                      08463 before visiting to check preferred slot availability.
+                    <p
+                      class="pl-7 sm:pl-9 pr-2 sm:pr-6 pb-6 text-[14px] sm:text-[14.5px] leading-[1.72] text-chocolate/85">
+                      We are open every day, Monday to Sunday, from 10:00 AM to 9:00 PM. Give us a quick call on +91
+                      73384 08463 to check open slots for the day.
                     </p>
                   </div>
                 </div>
@@ -2185,42 +2160,10 @@
     ========================================================== -->
     <section id="appointment"
       class="relative bg-gradient-to-r from-[#2B170A] via-[#4A2C17] to-[#4E2F1A] text-ivory overflow-hidden scroll-mt-20">
-      <!-- Left Moody Photo Background (Desktop) -->
-      <div class="hidden lg:block absolute inset-y-0 left-0 w-[34%] pointer-events-none">
-        <img src="assets/images/appointment-stones.jpg"
-          alt="Warm glowing candle, dark basalt stones and rolled beige towel on dark wood table"
-          class="w-full h-full object-cover object-left appointment-image-blend" loading="lazy"  width="1152" height="864"  decoding="async" />
-      </div>
-
       <div class="relative z-10 max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-14 lg:py-16">
-        <div class="grid grid-cols-1 lg:grid-cols-[19%_33%_48%] gap-8 items-center">
+        <div class="max-w-[760px] mx-auto">
 
-          <!-- Left Visual Space (Desktop) / Compact Photo (Mobile & Tablet) -->
-          <div class="lg:hidden rounded-[10px] overflow-hidden h-48 sm:h-56 border border-champagne/20">
-            <img src="assets/images/appointment-stones.jpg"
-              alt="Warm glowing candle, dark basalt stones and rolled beige towel on dark wood table"
-              class="w-full h-full object-cover object-center" loading="lazy"  width="1152" height="864"  decoding="async" />
-          </div>
-          <div class="hidden lg:block" aria-hidden="true"></div>
-
-          <!-- Center: Appointment Headline -->
-          <div class="reveal">
-            <h2
-              class="font-editorial text-[2.45rem] sm:text-[2.85rem] lg:text-[3rem] font-normal leading-[1.06] text-ivory mb-4">
-              Your Time to Unwind.
-            </h2>
-            <p class="text-[14px] sm:text-[14.5px] leading-[1.68] text-cream/90 max-w-[360px] mb-6">
-              Take the first step towards a more relaxing experience. Contact Aura Wellness Spa to enquire about your
-              preferred massage.
-            </p>
-            <button type="button" id="focus-form-btn"
-              class="inline-flex items-center gap-2.5 px-7 py-3 rounded-full bg-champagne text-espresso text-[13.5px] font-medium hover:bg-champagne-light transition-all duration-300 shadow-md">
-              <span>Book Appointment</span>
-              <span aria-hidden="true">→</span>
-            </button>
-          </div>
-
-          <!-- Right: Champagne Appointment Form Card -->
+          <!-- Champagne Appointment Form Card -->
           <div class="reveal">
             <form id="enquiry-form" novalidate
               class="bg-champagne rounded-[12px] p-4 xs:p-5 sm:p-6 shadow-[0_18px_40px_rgba(0,0,0,0.3)] text-espresso">
@@ -2295,14 +2238,14 @@
                 <div class="min-w-0">
                   <label for="additional-message" class="sr-only">Additional Message</label>
                   <input id="additional-message" name="additionalMessage" type="text"
-                    placeholder="Additional Message..." class="spa-input" />
+                    placeholder="Notes or pressure preference..." class="spa-input" />
                 </div>
               </div>
 
               <!-- Submit Button -->
               <button type="submit"
                 class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-espresso text-ivory py-3.5 text-[14px] font-medium hover:bg-espresso-deep transition-all duration-300 shadow-sm">
-                <span>Send Enquiry</span>
+                <span>Send Your Enquiry</span>
                 <span aria-hidden="true">→</span>
               </button>
 
@@ -2310,95 +2253,7 @@
               <div id="form-feedback"
                 class="hidden mt-3.5 p-3.5 rounded-[8px] bg-ivory/95 border border-chocolate/20 text-[12.5px] leading-relaxed text-espresso"
                 role="status" aria-live="polite"></div>
-
-              <p class="text-[11px] text-espresso/80 text-center mt-2.5 leading-snug">
-                Submits an enquiry via WhatsApp (+91 73384 08463). Appointments are confirmed directly by our team.
-              </p>
             </form>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         VISIT US & INTERACTIVE GOOGLE MAP (#visit)
-    ========================================================== -->
-    <section id="visit" class="bg-[#F6E8D6] border-t border-chocolate/15 overflow-hidden scroll-mt-20">
-      <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 py-14 sm:py-16 lg:py-20">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-
-          <!-- Left: Verified Location, Hours & Actions -->
-          <div class="lg:col-span-5 flex flex-col justify-between reveal">
-            <div>
-              <div class="flex items-center gap-3 mb-3">
-                <span class="text-[11px] font-semibold uppercase tracking-[0.22em] text-chocolate/85">Find Us</span>
-                <span class="h-px w-8 bg-gold/75" aria-hidden="true"></span>
-              </div>
-              <h2 class="font-editorial font-medium text-[2.1rem] sm:text-[2.5rem] lg:text-[2.7rem] leading-[1.1] tracking-[-0.015em] text-espresso mb-5">
-                Visit Aura on Road No. 11
-              </h2>
-
-              <div class="space-y-4 text-[14.5px] leading-[1.68] text-chocolate/90 mb-6">
-                <div class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-gold shrink-0 mt-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/>
-                  </svg>
-                  <address class="not-italic">
-                    Building 8, Delta Seacon, 3rd Floor,<br />
-                    Unit 2-618/2, Road No. 11, Avenue 4,<br />
-                    Banjara Hills, Hyderabad, Telangana 500034
-                  </address>
-                </div>
-
-                <div class="flex items-center gap-3">
-                  <svg class="w-5 h-5 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <polyline points="12 7 12 12 15.5 14"></polyline>
-                  </svg>
-                  <span>Open daily: <strong class="font-semibold text-espresso">10:00 AM – 9:00 PM</strong></span>
-                </div>
-
-                <div class="flex items-center gap-3">
-                  <svg class="w-5 h-5 text-gold shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
-                  </svg>
-                  <a href="tel:+917338408463" class="font-semibold text-espresso hover:text-chocolate transition-colors">+91 73384 08463</a>
-                </div>
-              </div>
-
-              <!-- Nearby Landmarks -->
-              <div class="flex flex-wrap gap-2 mb-7">
-                <span class="text-[11.5px] font-medium text-chocolate bg-champagne/45 border border-gold/30 rounded-full px-3 py-1">Banjara Hills</span>
-                <span class="text-[11.5px] font-medium text-chocolate bg-champagne/45 border border-gold/30 rounded-full px-3 py-1">Jubilee Hills</span>
-                <span class="text-[11.5px] font-medium text-chocolate bg-champagne/45 border border-gold/30 rounded-full px-3 py-1">Masab Tank</span>
-                <span class="text-[11.5px] font-medium text-chocolate bg-champagne/45 border border-gold/30 rounded-full px-3 py-1">Road No. 12</span>
-              </div>
-            </div>
-
-            <div class="flex flex-col xs:flex-row gap-3">
-              <a href="https://www.google.com/maps?cid=3921279990624659423" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-full bg-espresso text-ivory text-[13.5px] font-medium hover:bg-chocolate transition-colors shadow-sm">
-                <span>Get Directions</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a href="tel:+917338408463" class="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-full border border-espresso/30 bg-[#FFF6EB] text-espresso text-[13.5px] font-medium hover:bg-espresso hover:text-ivory hover:border-espresso transition-colors">
-                <span>Call Now</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Right: Interactive Embedded Google Map -->
-          <div class="lg:col-span-7 reveal">
-            <div class="w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-[360px] rounded-[14px] overflow-hidden border border-chocolate/20 shadow-[0_12px_32px_rgba(56,32,15,0.12)] bg-cream">
-              <iframe
-                title="Aura Wellness Spa Location Map — Banjara Hills, Hyderabad"
-                src="https://maps.google.com/maps?q=17.4132722,78.4474029+(Aura%20Wellness%20Spa)&z=16&output=embed"
-                class="w-full h-full border-0"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                allowfullscreen>
-              </iframe>
-            </div>
           </div>
 
         </div>
@@ -2433,51 +2288,9 @@
             <span class="font-editorial text-[2rem] tracking-[0.04em] text-ivory -mt-0.5">Aura</span>
             <span class="text-[8.5px] uppercase tracking-[0.26em] text-champagne/90 mt-0.5">Wellness Spa</span>
           </a>
-          <p class="text-[13px] text-cream/80 mb-5 leading-relaxed max-w-[230px]">
-            Slow down. Breathe. Restore your aura.
+          <p class="text-[13px] text-cream/80 leading-relaxed max-w-[230px]">
+            Private massage rooms, thoughtful care and unhurried rest in Banjara Hills, Hyderabad.
           </p>
-
-          <!-- Social Icons (unlinked placeholders until verified links provided) -->
-          <div class="flex items-center gap-3.5 text-ivory/80" aria-label="Social media (links pending verification)">
-            <button type="button" data-social-pending="Instagram" title="Official Instagram link coming soon"
-              aria-label="Instagram (link pending verification)"
-              class="w-10 h-10 rounded-full border border-champagne/25 flex items-center justify-center hover:border-champagne hover:text-champagne transition-colors">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <circle cx="12" cy="12" r="4"></circle>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </button>
-            <button type="button" data-social-pending="Facebook" title="Official Facebook link coming soon"
-              aria-label="Facebook (link pending verification)"
-              class="w-10 h-10 rounded-full border border-champagne/25 flex items-center justify-center hover:border-champagne hover:text-champagne transition-colors">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-              </svg>
-            </button>
-            <button type="button" data-social-pending="X" title="Official X link coming soon"
-              aria-label="X (link pending verification)"
-              class="w-10 h-10 rounded-full border border-champagne/25 flex items-center justify-center hover:border-champagne hover:text-champagne transition-colors">
-              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path
-                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-            </button>
-            <button type="button" data-social-pending="YouTube" title="Official YouTube link coming soon"
-              aria-label="YouTube (link pending verification)"
-              class="w-10 h-10 rounded-full border border-champagne/25 flex items-center justify-center hover:border-champagne hover:text-champagne transition-colors">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path
-                  d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z">
-                </path>
-                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
-              </svg>
-            </button>
-          </div>
-          <p id="social-toast" class="hidden text-[11px] text-champagne/85 mt-2.5" role="status"></p>
         </div>
 
         <!-- Column 2: Quick Links -->
@@ -2499,7 +2312,8 @@
         <div class="lg:px-8 lg:border-r lg:border-champagne/20">
           <h3 class="font-editorial text-[1.28rem] font-medium text-champagne mb-4">Contact Us</h3>
           <div class="space-y-3.5 text-[13.5px] text-cream/85">
-            <a href="tel:+917338408463" class="flex items-center gap-2.5 min-h-[44px] hover:text-champagne transition-colors">
+            <a href="tel:+917338408463"
+              class="flex items-center gap-2.5 min-h-[44px] hover:text-champagne transition-colors">
               <svg class="w-4 h-4 text-champagne shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
                   d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
@@ -2528,7 +2342,7 @@
         <!-- Column 4: Opening Hours -->
         <div class="lg:pl-8">
           <h3 class="font-editorial text-[1.28rem] font-medium text-champagne mb-4">Opening Hours</h3>
-          <div class="flex items-start gap-2.5 text-[13.5px] text-cream/85 mb-6">
+          <div class="flex items-start gap-2.5 text-[13.5px] text-cream/85">
             <svg class="w-4 h-4 text-champagne shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -2541,12 +2355,6 @@
               <p class="text-ivory font-medium mt-0.5">10:00 AM – 9:00 PM</p>
             </div>
           </div>
-
-          <a href="#appointment"
-            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-champagne text-espresso text-[13.5px] font-medium hover:bg-champagne-light transition-all duration-300">
-            <span>Book Appointment</span>
-            <span aria-hidden="true">→</span>
-          </a>
         </div>
 
       </div>
@@ -2558,7 +2366,8 @@
         <p class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
           <span>© 2026 Aura Wellness Spa, Banjara Hills. All rights reserved.</span>
           <span class="hidden sm:inline text-gold/70">|</span>
-          <a href="https://edonsolution.com" target="_blank" rel="noopener noreferrer" class="text-gold/70">Design develop by edonsolution</a>
+          <a href="https://edonsolution.com" target="_blank" rel="noopener noreferrer" class="text-gold/70">Design
+            develop by edonsolution</a>
         </p>
       </div>
     </div>
@@ -2645,19 +2454,20 @@
       <p class="text-[11px] uppercase tracking-[0.2em] text-chocolate/80 mb-2">About Aura Wellness Spa</p>
       <h3 id="story-modal-title"
         class="font-editorial text-3xl sm:text-[2.2rem] font-medium text-espresso leading-tight mb-4">
-        A Quiet Sanctuary in Banjara Hills
+        A Calm Corner on Road No. 11
       </h3>
       <p class="text-[14.5px] leading-[1.72] text-chocolate/90 mb-4">
-        At Aura Wellness Spa, our goal is simple: to offer a calm, unhurried space where you can step away from everyday
-        pace and give yourself thoughtful care.
+        Aura Wellness Spa was built around a straightforward idea: when you take time out of a busy week for yourself,
+        your visit should feel clean, private and genuinely comfortable.
       </p>
       <p class="text-[14.5px] leading-[1.72] text-chocolate/90 mb-6">
-        Located on Road No. 11, Avenue 4 in Banjara Hills, Hyderabad, we bring together classic and restorative massage
-        therapies, private treatment rooms, and warm attentive hospitality every day from 10:00 AM to 9:00 PM.
+        On the 3rd floor of Delta Seacon in Banjara Hills, Hyderabad, we offer seven massage experiences in quiet
+        enclosed rooms. Tell us the pressure you like, settle in and take your time — we are open every day from 10:00
+        AM to 9:00 PM.
       </p>
       <a href="#appointment" id="story-modal-cta"
         class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-espresso text-ivory text-[13.5px] font-medium hover:bg-chocolate transition-colors">
-        <span>Plan Your Visit</span>
+        <span>Enquire About a Session</span>
         <span aria-hidden="true">→</span>
       </a>
     </div>
@@ -2708,90 +2518,96 @@
       const SERVICES = {
         balinese: {
           name: 'Balinese Massage',
-          tagline: 'Relax & Rebalance',
+          tagline: 'Warm Oil & Steady Relief',
           image: 'assets/images/service-balinese.jpg',
-          description: 'A deeply soothing full-body therapy blending gentle acupressure, rhythmic strokes and calm aromatic warmth to help ease fatigue and restore a sense of inner balance.',
+          description: 'A balanced full-body oil massage using long, steady strokes and gentle thumb pressure along the neck, shoulders and back. Well suited when you want deeper relaxation than a gentle session without overly firm pressure.',
           benefits: [
-            'Helps unwind physical tiredness and mental stress',
-            'Combines flowing palms, thumb pressure and gentle stretches',
-            'Ideal for guests seeking a slow, restorative session'
+            'Combines flowing strokes with light acupressure',
+            'Helps ease everyday stiffness in the neck and shoulders',
+            'A grounded choice for a calm, unhurried break'
           ]
         },
         thai: {
           name: 'Thai Massage',
-          tagline: 'Stretch & Restore',
+          tagline: 'Assisted Full-Body Stretch',
           image: 'assets/images/service-thai.jpg',
-          description: 'A traditional dry therapy focusing on assisted stretching and rhythmic compression along key tension lines to support mobility, flexibility and calm energy.',
+          description: 'A traditional oil-free floor-mat session focused on guided stretching and steady palm pressure. Helpful when your back, hips or shoulders feel tight from long hours at a desk or on the road.',
           benefits: [
-            'Guided gentle stretches for shoulders, back and hips',
-            'Supports comfortable posture and joint mobility',
-            'Refreshing balance of relaxation and gentle activation'
+            'Guided stretches tailored to your comfort range',
+            'Done in loose, comfortable attire on a padded mat',
+            'Leaves you feeling looser and more rested'
           ]
         },
         'deep-tissue': {
           name: 'Deep Tissue Massage',
-          tagline: 'Release Tension',
+          tagline: 'Firm, Focused Muscle Relief',
           image: 'assets/images/service-deep-tissue.jpg',
-          description: 'Focused, slower strokes designed to reach deeper muscle layers and ease areas of built-up stiffness caused by daily posture, travel or workouts.',
+          description: 'Slow, deliberate strokes with firmer pressure aimed at stubborn knots in your shoulders, upper back and lower back. Ideal after heavy workouts, travel or long work weeks.',
           benefits: [
-            'Targets tight shoulders, upper back and lower back',
-            'Pressure thoughtfully adjusted to your comfort level',
-            'Supports post-activity recovery and relaxed muscles'
+            'Focuses on tight spots rather than just the surface',
+            'Pressure checked with you before and during the session',
+            'Great when you prefer firm, practical muscle work'
           ]
         },
         swedish: {
           name: 'Swedish Massage',
-          tagline: 'Classic Relaxation',
+          tagline: 'Gentle, Unhurried Calm',
           image: 'assets/images/service-swedish.jpg',
-          description: 'Timeless, gentle full-body strokes crafted for pure comfort and calm. An ideal introduction to spa wellness for effortless relaxation.',
+          description: 'A classic, light-to-medium oil massage built around smooth, flowing strokes. Easy to settle into — a dependable choice for first-time visitors or anyone wanting simple, quiet rest.',
           benefits: [
-            'Light-to-medium flowing strokes for total ease',
-            'Encourages peaceful rest and deep unwinding',
-            'Classic experience suited for first-time spa visitors'
+            'Smooth, unhurried strokes from shoulders to legs',
+            'Well suited for lighter pressure preferences',
+            'A calm starting point if you are new to spa visits'
           ]
         },
         aromatherapy: {
           name: 'Aromatherapy Massage',
-          tagline: 'Relax Through Aroma',
+          tagline: 'Warm Scented Oil Ritual',
           image: 'assets/images/service-aromatherapy.jpg',
-          description: 'Pair serene massage techniques with calming aromatic essential oil blends tailored to set a tranquil, soothing sensory mood throughout your visit.',
+          description: 'Gentle, slow-paced massage paired with warm fragrant essential oils. Designed to quiet a busy mind through soft touch, subtle scent and a calm room.',
           benefits: [
-            'Gentle, slow-paced sensory relaxation experience',
-            'Warm calming scents matched to your preference',
-            'Peaceful ambience with soft lighting and quiet care'
+            'Light-to-medium strokes paired with warm aroma oils',
+            'A soft, quiet session ideal after a long day',
+            'Simple option when you want rest without heavy pressure'
           ]
         },
         'four-hands': {
           name: '4 Hands Massage',
-          tagline: 'A Signature Experience',
+          tagline: 'Two Therapists, One Flow',
           image: 'assets/images/service-four-hands.jpg',
-          description: 'Two therapists work in calm, synchronized harmony across the body, offering a deeply immersive and unhurried luxury massage experience.',
+          description: 'Two therapists work together in coordinated rhythm across both sides of your body at once. A fuller, more immersive session when you want to switch off completely.',
           benefits: [
-            'Harmonized rhythm for complete sensory calm',
-            'Balanced coverage across both sides of the body',
-            'A memorable signature treat for special occasions'
+            'Two therapists working in smooth, balanced symmetry',
+            'Even, uninterrupted strokes from head to toe',
+            'Our signature choice for an unhurried treat'
           ]
         },
         jacuzzi: {
           name: 'Jacuzzi Massage',
-          tagline: 'Soak & Unwind',
+          tagline: 'Warm Soak & Massage',
           image: 'assets/images/service-jacuzzi.jpg',
-          description: 'Unwind in warm, bubbling hydrotherapy water designed to soothe tired muscles and melt away the pace of the day in a quiet, private setting.',
+          description: 'Start with a quiet, warm bubbling soak in a private jacuzzi room before settling into your massage. Warm water helps loosen tight muscles so the rest of your session feels effortless.',
           benefits: [
-            'Warm soothing soak in a private environment',
-            'Helps prepare muscles for complete relaxation',
-            'Pair with your preferred massage on enquiry'
+            'Private warm hydrotherapy soak before or with massage',
+            'A comfortable way to ease stiffness before hands-on work',
+            'Ask our team to pair it with your preferred massage style'
           ]
         }
       };
 
       const GALLERY_ITEMS = [
-        { src: 'assets/images/gallery-massage-balinese.jpg', caption: 'Balinese Massage — neck and shoulder therapy in a sunlit private room.' },
-        { src: 'assets/images/gallery-massage-thai.jpg', caption: 'Thai Massage — seated assisted upper-back stretching on a floor mat.' },
-        { src: 'assets/images/gallery-massage-swedish.jpg', caption: 'Swedish Massage — long, gentle strokes in soft daylight and candlelight.' },
-        { src: 'assets/images/gallery-massage-aroma.jpg', caption: 'Aromatherapy Oils — warm golden essential oil blend beside diffuser mist.' },
-        { src: 'assets/images/gallery-massage-session.jpg', caption: 'Private Session — quiet enclosed walnut and travertine suite ready for your visit.' },
-        { src: 'assets/images/gallery-massage-jacuzzi.jpg', caption: 'Jacuzzi Suite — sunlit hydrotherapy tub paired with a prepared massage table.' }
+        { src: 'assets/images/gallery-real-01.jpg', caption: 'Aura Wellness Spa — Private treatment suite' },
+        { src: 'assets/images/gallery-real-02.jpg', caption: 'Aura Wellness Spa — Single massage room' },
+        { src: 'assets/images/gallery-real-03.jpg', caption: 'Aura Wellness Spa — Twin suite interior' },
+        { src: 'assets/images/gallery-real-04.jpg', caption: 'Aura Wellness Spa — Dual massage beds' },
+        { src: 'assets/images/gallery-real-05.jpg', caption: 'Aura Wellness Spa — Treatment corridor' },
+        { src: 'assets/images/gallery-real-06.jpg', caption: 'Aura Wellness Spa — Private suite hallway' },
+        { src: 'assets/images/gallery-real-07.jpg', caption: 'Aura Wellness Spa — Suite with attached shower' },
+        { src: 'assets/images/gallery-real-08.jpg', caption: 'Aura Wellness Spa — Jacuzzi & massage combo suite' },
+        { src: 'assets/images/gallery-real-09.jpg', caption: 'Aura Wellness Spa — Private jacuzzi bath' },
+        { src: 'assets/images/gallery-real-10.jpg', caption: 'Aura Wellness Spa — Prepared massage bed' },
+        { src: 'assets/images/gallery-real-11.jpg', caption: 'Aura Wellness Spa — Room 3 suite' },
+        { src: 'assets/images/gallery-real-12.jpg', caption: 'Aura Wellness Spa — Private fluted-wall suite' }
       ];
 
       // 1. Sticky header style on scroll
@@ -3029,24 +2845,7 @@
         }
       });
 
-      // 7. Focus form button
-      document.getElementById('focus-form-btn').addEventListener('click', () => {
-        document.getElementById('full-name').focus();
-      });
-
-      // 8. Social pending gentle notice
-      const socialToast = document.getElementById('social-toast');
-      let toastTimer = null;
-      document.querySelectorAll('[data-social-pending]').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          socialToast.textContent = btn.dataset.socialPending + ' profile link will be added once verified.';
-          socialToast.classList.remove('hidden');
-          clearTimeout(toastTimer);
-          toastTimer = setTimeout(() => socialToast.classList.add('hidden'), 3500);
-        });
-      });
-
-      // 9. Date input minimum = today
+      // 7. Date input minimum = today
       const dateInput = document.getElementById('preferred-date');
       const today = new Date();
       const yyyy = today.getFullYear();
